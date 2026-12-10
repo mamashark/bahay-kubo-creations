@@ -1,0 +1,68 @@
+{
+  "schema_version": 2,
+  "project_id": null,
+  "preset": null,
+  "title": null,
+  "status": "draft",
+  "audience": null,
+  "platform": null,
+  "format": {
+    "profile": "standard-12s",
+    "fps": 24,
+    "assembly_size": "1080x1920"
+  },
+  "budget": {
+    "unit": null,
+    "ceiling": null
+  },
+  "brief_review": {
+    "status": "pending",
+    "by": null,
+    "date": null,
+    "note": null
+  },
+  "storyboard": {
+    "path": "storyboard.md",
+    "sha256": null,
+    "review": {
+      "status": "pending",
+      "by": null,
+      "date": null,
+      "note": null
+    },
+    "scope": null
+  },
+  "locks": {
+    "style": {
+      "path": "style-board.md",
+      "sha256": null,
+      "review": {
+        "status": "pending",
+        "by": null,
+        "date": null,
+        "note": null
+      }
+    },
+    "character": {
+      "path": "character.md",
+      "sha256": null,
+      "review": {
+        "status": "pending",
+        "by": null,
+        "date": null,
+        "note": null
+      }
+    },
+    "environment": {
+      "path": "environment.md",
+      "sha256": null,
+      "review": {
+        "status": "pending",
+        "by": null,
+        "date": null,
+        "note": null
+      }
+    }
+  },
+  "shots": []
+}

@@ -1,0 +1,14 @@
+{
+  "id": null,
+  "role": "source",
+  "path": null,
+  "sha256": null,
+  "provenance": null,
+  "rights": null,
+  "review": {
+    "status": "pending",
+    "by": null,
+    "date": null,
+    "note": null
+  }
+}

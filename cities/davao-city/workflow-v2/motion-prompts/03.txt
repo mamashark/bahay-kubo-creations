@@ -1,0 +1,8 @@
+Create one continuous 9:16 shot from stills/03.png as the opening frame. This is shot 03, USeP Obrero Campus, at 02.30–03.80 in the final edit. Start immediately and keep the planned action within the first 1.50 seconds. If the clip runs longer, sustain the same scene and ambient motion. Real-time motion only at a fixed focal length. Silent output. No cuts, fades, morphing, zooms, HUD, titles or captions.
+
+PS2 STYLE LOCK (v2)
+Match the 2004 Grand Theft Auto: San Andreas PS2 gameplay-era rendering with original characters, places and assets. Keep visible low-poly geometry, simplified angular human models, blocky environmental assets, low-resolution pixelated textures, flat baked lighting and saturated source colours. Preserve the original image's graphical fidelity in every animated frame, including its mesh silhouettes, polygon density, surface texels, materials, palette, shadows and level of detail. Animate the supplied source assets in place through pose, prop, vehicle and camera movement. No photorealism, live-action look, realistic reconstruction, modern graphics, added geometry or texture detail, skin pores, realistic hair, PBR materials, ray-traced light, cinematic depth of field, or motion blur that hides the source textures. If a move would require visual reconstruction, reduce its range and retain the source rendering.
+
+Keep the angular eagle feathers, rock pedestal, gate and dappled brick and stone textures. Keep the eagle’s head and torso and her feet inside the crop.
+
+She completes the visible step, settles her weight and looks toward the eagle. Rise slightly behind her with the same sightline. The backpacked walker continues beside the gate while the person holding the red item approaches independently. The canopy leaves stir.

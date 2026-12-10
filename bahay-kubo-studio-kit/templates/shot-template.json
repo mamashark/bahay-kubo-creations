@@ -1,0 +1,20 @@
+{
+  "id": "01",
+  "scene": null,
+  "start": 0,
+  "end": 1.34,
+  "season": null,
+  "lighting": null,
+  "reference_paths": [],
+  "unverified_details": [],
+  "camera": null,
+  "main_action": null,
+  "background_actions": [],
+  "ambient_motion": null,
+  "still": {"path": "stills/01.png", "sha256": null, "approval": "pending"},
+  "render_input": {"path": "render-inputs/01.png", "sha256": null, "crop_approval": "pending"},
+  "binding": {"mode": null, "provider_asset_id": null, "reference_label": null, "verified": false, "evidence": null},
+  "motion_prompt": null,
+  "selected_clip": {"path": null, "sha256": null, "start_offset_frames": null, "review_status": "pending"},
+  "attempts": []
+}

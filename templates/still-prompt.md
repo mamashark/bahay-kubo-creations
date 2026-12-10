@@ -1,0 +1,3 @@
+# Still prompt draft
+
+Use shot ID, exact real source IDs and approved artistic anchors. Describe verified camera location, direction and image edges, one main action in progress, character or POV hands and sleeves, two independently animated background elements, ambient cue, light and factual local details. Carry the exact still-image style block from the studio style lock. Output native 1024 × 1536 portrait with the action and key details inside the intended 9:16 crop. Keep no signage beyond verified evidence. Review the first still before authoring the remaining images and record each approval separately.

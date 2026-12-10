@@ -1,0 +1,25 @@
+{
+  "schema_version": 2,
+  "status": "awaiting_original_photos",
+  "evidence_register": "reference-manifest.md",
+  "reference_root": "references",
+  "scene_requirements": {
+    "SUKI-01": "Store exterior and approach, entrance, sign, customer clothing",
+    "SUKI-02": "Store interior and opposing aisle views, shelves and products, customer rear silhouette",
+    "SUKI-03": "Shelf and chosen package, customer hands and sleeves, aisle context",
+    "SUKI-04": "Checkout from customer side, actual payment setup, product, customer and Tindera",
+    "SUKI-05": "Summer exterior eating spot, halo-halo serving and utensil, customer",
+    "SUKI-06": "Summer barbecue spot, grill or service context and serving, event photos if applicable, customer",
+    "SUKI-07": "Verified winter eating spot, chicken lomi bowl and utensil, customer winter look",
+    "SUKI-08": "Illuminated winter exterior, taho serving cup, customer winter look",
+    "TINDERA-01": "Exterior, entrance and lock, opening operation, Tindera clothes and hands",
+    "TINDERA-02": "Pallet delivery and unpacking area, carton and handling details, Tindera",
+    "TINDERA-03": "Online order packing station, packing materials and items, Tindera hands and sleeves",
+    "TINDERA-04": "Halo-halo prep surface, serving and tools, seasonal view where visible, Tindera",
+    "TINDERA-05": "Barbecue station, grill and tools, summer or event setup where applicable, Tindera",
+    "TINDERA-06": "Taho prep location, actual equipment and serving, winter context where visible, Tindera",
+    "TINDERA-07": "Checkout from staff side, visible counter contents, Tindera and approved customers",
+    "TINDERA-08": "Closing view of entrance and facade, closing hardware and lighting state, Tindera"
+  },
+  "references": []
+}

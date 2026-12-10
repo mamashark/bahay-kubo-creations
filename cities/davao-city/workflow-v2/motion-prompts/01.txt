@@ -1,0 +1,8 @@
+Create one continuous 9:16 shot from stills/01.png as the opening frame. This is shot 01, Davao City Hall, at 00.00–01.34 in the final edit. Start immediately and keep the planned action within the first 1.34 seconds. If the clip runs longer, sustain the same scene and ambient motion. Real-time motion only at a fixed focal length. Silent output. No cuts, fades, morphing, zooms, HUD, titles or captions.
+
+PS2 STYLE LOCK (v2)
+Match the 2004 Grand Theft Auto: San Andreas PS2 gameplay-era rendering with original characters, places and assets. Keep visible low-poly geometry, simplified angular human models, blocky environmental assets, low-resolution pixelated textures, flat baked lighting and saturated source colours. Preserve the original image's graphical fidelity in every animated frame, including its mesh silhouettes, polygon density, surface texels, materials, palette, shadows and level of detail. Animate the supplied source assets in place through pose, prop, vehicle and camera movement. No photorealism, live-action look, realistic reconstruction, modern graphics, added geometry or texture detail, skin pores, realistic hair, PBR materials, ray-traced light, cinematic depth of field, or motion blur that hides the source textures. If a move would require visual reconstruction, reduce its range and retain the source rendering.
+
+Keep the signed cream facade, curved white balustrade, low-resolution brick paving and visible gold durian facets in frame. Keep her angular profile and planted shoes.
+
+From the opening profile stride, she completes one step beside the fountain. Use a short upward crane with limited parallax. The pink-umbrella walker crosses behind her while the white vehicle rolls separately. The fountain ripples stay inside the basin.

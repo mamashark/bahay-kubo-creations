@@ -1,0 +1,67 @@
+{
+  "id": "01",
+  "start_cs": 0,
+  "end_cs": 134,
+  "beat": null,
+  "scene": null,
+  "season": null,
+  "lighting": null,
+  "local_detail": null,
+  "reference_ids": [],
+  "unverified_details": [],
+  "camera": null,
+  "main_action": null,
+  "background_actions": [],
+  "ambient_motion": null,
+  "still": {
+    "path": "stills/01.png",
+    "sha256": null,
+    "scope": null,
+    "visual_review": {
+      "status": "pending",
+      "by": null,
+      "date": null,
+      "note": null
+    },
+    "character_review": {
+      "status": "pending",
+      "by": null,
+      "date": null,
+      "note": null
+    },
+    "environment_review": {
+      "status": "pending",
+      "by": null,
+      "date": null,
+      "note": null
+    }
+  },
+  "render_input": {
+    "path": "render-inputs/01.png",
+    "sha256": null,
+    "crop": [
+      80,
+      0,
+      864,
+      1536
+    ],
+    "scope": null,
+    "review": {
+      "status": "pending",
+      "by": null,
+      "date": null,
+      "note": null
+    }
+  },
+  "selected_clip": {
+    "path": "clips/01.mp4",
+    "sha256": null,
+    "scope": null,
+    "review": {
+      "status": "pending",
+      "by": null,
+      "date": null,
+      "note": null
+    }
+  }
+}

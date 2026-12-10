@@ -1,0 +1,43 @@
+Create one 12.00-second vertical 9:16 Davao City reel in 2K when supported. Eight shots in the order and at the times below, with seven instantaneous hard cuts and no internal cuts.
+
+PS2 STYLE LOCK (v2)
+Match the 2004 Grand Theft Auto: San Andreas PS2 gameplay-era rendering with original characters, places and assets. Keep visible low-poly geometry, simplified angular human models, blocky environmental assets, low-resolution pixelated textures, flat baked lighting and saturated source colours. Preserve the original image's graphical fidelity in every animated frame, including its mesh silhouettes, polygon density, surface texels, materials, palette, shadows and level of detail. Animate the supplied source assets in place through pose, prop, vehicle and camera movement. No photorealism, live-action look, realistic reconstruction, modern graphics, added geometry or texture detail, skin pores, realistic hair, PBR materials, ray-traced light, cinematic depth of field, or motion blur that hides the source textures. If a move would require visual reconstruction, reduce its range and retain the source rendering.
+
+Use the corresponding reference as the opening composition of each shot. Preserve the 9:16 relationship of protagonist, action, landmarks, and foreground while keeping the main gesture or body contact readable throughout the camera move. Preserve the reference architecture, object placement, readable physical signage, and light direction. Keep the same adult alumna from the City Hall reference throughout: medium-brown skin, average build, straight black hair in a low ponytail, rust-red crew-neck tee, loose dark-indigo jeans, off-white canvas sneakers, and the same light tan canvas crossbody satchel. Keep her face, proportions, hair, outfit and materials consistent. The satchel and strap stay attached in a stable orientation within each shot.
+
+Real-time motion only, visible from the first frame of each shot. Hold a fixed focal length. Keep rises short, smooth and vertical. Limit parallax and hold on the existing assets. Plant feet through weight transfers, preserve hand and seat contact, and let cloth and the satchel react to momentum and gravity. Keep anatomy, props and set geometry stable. Background actions run independently. Silent output. No dissolves, fades, wipes, morphing, zooms, HUD, titles, captions, overlays, speech or generated music.
+
+PRESERVE EACH REFERENCE
+@Image 1 — City Hall columns and sign, curved white fountain rail, gold durian at right, bright daylight, alumna already mid-stride.
+@Image 2 — Green and cream jeepney, open rear and near wheel, seated alumna, Unicity sign and receding daylight street.
+@Image 3 — Campus eagle on its rock pedestal, gate and trees, rear three-quarter view of the alumna mid-step in dappled daylight.
+@Image 4 — Fixed side view, durian segment at her lips, vendor with whole durian, split fruit in the display, red and blue tarps in daylight.
+@Image 5 — Angular green Durian Dome and cream arches, fruit-shaped sign, blue paving, foreground fence and amber sunset.
+@Image 6 — Bright daylight with blue sky and tree shade, foreground clap pose, central dancer, patterned banners and fruit props.
+@Image 7 — Warm night-market bulbs and tarps, smoky grill, cook with woven fan, alumna already holding one skewer above the grill.
+@Image 8 — Deep blue night, alumna seated low in the left foreground, concentric terraces, circular paving, central stairs and distant city lights.
+
+SHOT TIMELINE
+00.00–01.34 | Davao City Hall | @Image 1
+Crane upward from the wide plaza-side view. She completes the step across the brick paving beside the fountain. The pink-umbrella pedestrian crosses behind her at their own pace. The white vehicle rolls along the street. Water jets flicker and ripples spread across the basin. Hold the facade sign, her feet, and the visible gold sculpture in frame.
+
+01.34–02.30 | San Pedro Street | @Image 2
+Track forward at curb height from the rear three-quarter angle, matching the jeepney as it rolls away. Keep the open rear, seated alumna and near rear tire readable. The wheels turn in proportion to travel and stay grounded. Her shoes stay braced on the floor and her seated weight follows the vehicle. The white sedan continues ahead. The orange-shirt pedestrian continues along the left sidewalk. The striped awning edge stirs.
+
+02.30–03.80 | USeP Obrero Campus | @Image 3
+Crane upward from behind her at a slight angle. She finishes her visible step, settles her weight and looks up at the eagle. The backpacked walker at the gate moves along the left side. The person holding the red item walks forward on the central path. Leaves stir in the canopy. Retain the eagle's head and torso, rock pedestal and her planted feet.
+
+03.80–05.73 | Bankerohan Public Market | @Image 4
+Hold the counter-height side view. She takes one bite from the durian segment already at her lips. The vendor lowers the whole durian he is holding onto the pile. The shopper on the right takes a step and the striped shopping bag follows her arm. The tarp edges stir. Keep the bite, vendor's hands and split durian in view.
+
+05.73–07.11 | People's Park | @Image 5
+Crane smoothly upward from behind the green fence as she completes one step across the blue paving toward the arches. The backpacked parkgoer walks under the left arch. The visitor at right adjusts the angle of the phone already raised toward the dome. Overhead leaves stir. Keep the welcome lettering, roof and walking silhouette readable.
+
+07.11–08.49 | Kadayawan Festival | @Image 6
+Crane up slightly from within the crowd in the reference's bright daylight. She brings her hands together for one clap at chest level. The visible dancers shift weight through one coordinated step. The foreground spectator at right leans slightly to see. The hanging banners flutter subtly. Keep her hands and the central dancer in frame.
+
+08.49–10.33 | Roxas Night Market | @Image 7
+Crane up gently from just behind her at the grill. She lifts the already raised skewer a little farther with a steady grip. The cook makes one stroke with the woven fan. The dark-shirt diner at right takes a step down the aisle. Smoke curls upward from the coals through the warm light. Keep her hand, skewer and grill visible.
+
+10.33–12.00 | Jack's Ridge | @Image 8
+Crane up behind her and settle on the terrace and city view. From the seated pose, she settles her weight onto the grass terrace with her visible palm and shoe supported. The light-shirt visitor takes a step on the central stairs. The darker-shirt visitor shifts forward on their own beat. Palm fronds sway at the edge. Hold her seated silhouette, circular paving and distant skyline until the end.

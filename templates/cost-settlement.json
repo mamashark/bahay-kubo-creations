@@ -1,0 +1,12 @@
+{
+  "schema_version": 2,
+  "attempt_id": null,
+  "unit": null,
+  "actual_cost": null,
+  "review": {
+    "status": "pending",
+    "by": null,
+    "date": null,
+    "note": null
+  }
+}

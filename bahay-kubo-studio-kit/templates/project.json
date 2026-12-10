@@ -1,0 +1,25 @@
+{
+  "schema_version": 1,
+  "project_id": "example-episode",
+  "series": "city | pov | memory",
+  "title": "Working title",
+  "status": "draft",
+  "format": {"duration_seconds": 12, "aspect_ratio": "9:16", "fps": 24, "width": 1080, "height": 1920, "audio": "silent_master"},
+  "style_profile": "pending",
+  "character_reference": null,
+  "environment_reference": null,
+  "budget": {"currency": null, "ceiling": null, "approved_attempts": [], "spent": null},
+  "provider": {"name": null, "model": null, "mode": null, "documentation_url": null, "verified_on": null, "pilot_approved": false},
+  "gates": {"G0":"pending","G1":"pending","G2":"pending","G3":"pending","G4":"pending","G5":"pending","G6":"pending","G7":"pending","G8":"pending","G9":"pending","G10":"pending"},
+  "shots": [
+    {"id":"01","start":0,"end":1.34,"scene":null},
+    {"id":"02","start":1.34,"end":2.30,"scene":null},
+    {"id":"03","start":2.30,"end":3.80,"scene":null},
+    {"id":"04","start":3.80,"end":5.73,"scene":null},
+    {"id":"05","start":5.73,"end":7.11,"scene":null},
+    {"id":"06","start":7.11,"end":8.49,"scene":null},
+    {"id":"07","start":8.49,"end":10.33,"scene":null},
+    {"id":"08","start":10.33,"end":12.00,"scene":null}
+  ],
+  "notes": ["Template only. Null and pending fields do not authorize any generation. Add per-shot metadata using shot-template.json. Paths relative to project root or explicitly validated shared references."]
+}

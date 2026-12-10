@@ -1,0 +1,640 @@
+{
+  "schema_version": 2,
+  "project_id": "02-the-tindera",
+  "preset": "pov",
+  "title": "POV: You're the Tindera at Merkado PH.",
+  "status": "awaiting_original_references",
+  "audience": null,
+  "platform": null,
+  "format": {
+    "profile": "standard-12s",
+    "fps": 24,
+    "assembly_size": "1080x1920"
+  },
+  "budget": {
+    "unit": null,
+    "ceiling": null
+  },
+  "brief_review": {
+    "status": "pending",
+    "by": null,
+    "date": null,
+    "note": null
+  },
+  "storyboard": {
+    "path": "storyboard.md",
+    "sha256": null,
+    "review": {
+      "status": "pending",
+      "by": null,
+      "date": null,
+      "note": null
+    },
+    "scope": null
+  },
+  "locks": {
+    "style": {
+      "path": "../../style-board.md",
+      "sha256": null,
+      "review": {
+        "status": "pending",
+        "by": null,
+        "date": null,
+        "note": null
+      }
+    },
+    "character": {
+      "path": "../../characters.md",
+      "sha256": null,
+      "review": {
+        "status": "pending",
+        "by": null,
+        "date": null,
+        "note": null
+      }
+    },
+    "environment": {
+      "path": "../../environment.md",
+      "sha256": null,
+      "review": {
+        "status": "pending",
+        "by": null,
+        "date": null,
+        "note": null
+      }
+    },
+    "brand": {
+      "path": "../../brand.md",
+      "sha256": null,
+      "review": {
+        "status": "pending",
+        "by": null,
+        "date": null,
+        "note": null
+      }
+    }
+  },
+  "shots": [
+    {
+      "id": "01",
+      "start_cs": 0,
+      "end_cs": 134,
+      "beat": "Open the store",
+      "scene": null,
+      "season": null,
+      "lighting": null,
+      "local_detail": null,
+      "reference_ids": [],
+      "unverified_details": [
+        "Original photos, visible layout and likeness approval pending."
+      ],
+      "camera": null,
+      "main_action": null,
+      "background_actions": [],
+      "ambient_motion": null,
+      "still": {
+        "path": "stills/01.png",
+        "sha256": null,
+        "scope": null,
+        "visual_review": {
+          "status": "pending",
+          "by": null,
+          "date": null,
+          "note": null
+        },
+        "character_review": {
+          "status": "pending",
+          "by": null,
+          "date": null,
+          "note": null
+        },
+        "environment_review": {
+          "status": "pending",
+          "by": null,
+          "date": null,
+          "note": null
+        }
+      },
+      "render_input": {
+        "path": "render-inputs/01.png",
+        "sha256": null,
+        "crop": [
+          80,
+          0,
+          864,
+          1536
+        ],
+        "scope": null,
+        "review": {
+          "status": "pending",
+          "by": null,
+          "date": null,
+          "note": null
+        }
+      },
+      "selected_clip": {
+        "path": "clips/01.mp4",
+        "sha256": null,
+        "scope": null,
+        "review": {
+          "status": "pending",
+          "by": null,
+          "date": null,
+          "note": null
+        }
+      },
+      "evidence_scene": "TINDERA-01"
+    },
+    {
+      "id": "02",
+      "start_cs": 134,
+      "end_cs": 230,
+      "beat": "Unpack a delivery",
+      "scene": null,
+      "season": null,
+      "lighting": null,
+      "local_detail": null,
+      "reference_ids": [],
+      "unverified_details": [
+        "Original photos, visible layout and likeness approval pending."
+      ],
+      "camera": null,
+      "main_action": null,
+      "background_actions": [],
+      "ambient_motion": null,
+      "still": {
+        "path": "stills/02.png",
+        "sha256": null,
+        "scope": null,
+        "visual_review": {
+          "status": "pending",
+          "by": null,
+          "date": null,
+          "note": null
+        },
+        "character_review": {
+          "status": "pending",
+          "by": null,
+          "date": null,
+          "note": null
+        },
+        "environment_review": {
+          "status": "pending",
+          "by": null,
+          "date": null,
+          "note": null
+        }
+      },
+      "render_input": {
+        "path": "render-inputs/02.png",
+        "sha256": null,
+        "crop": [
+          80,
+          0,
+          864,
+          1536
+        ],
+        "scope": null,
+        "review": {
+          "status": "pending",
+          "by": null,
+          "date": null,
+          "note": null
+        }
+      },
+      "selected_clip": {
+        "path": "clips/02.mp4",
+        "sha256": null,
+        "scope": null,
+        "review": {
+          "status": "pending",
+          "by": null,
+          "date": null,
+          "note": null
+        }
+      },
+      "evidence_scene": "TINDERA-02"
+    },
+    {
+      "id": "03",
+      "start_cs": 230,
+      "end_cs": 380,
+      "beat": "Pack an online order",
+      "scene": null,
+      "season": null,
+      "lighting": null,
+      "local_detail": null,
+      "reference_ids": [],
+      "unverified_details": [
+        "Original photos, visible layout and likeness approval pending."
+      ],
+      "camera": null,
+      "main_action": null,
+      "background_actions": [],
+      "ambient_motion": null,
+      "still": {
+        "path": "stills/03.png",
+        "sha256": null,
+        "scope": null,
+        "visual_review": {
+          "status": "pending",
+          "by": null,
+          "date": null,
+          "note": null
+        },
+        "character_review": {
+          "status": "pending",
+          "by": null,
+          "date": null,
+          "note": null
+        },
+        "environment_review": {
+          "status": "pending",
+          "by": null,
+          "date": null,
+          "note": null
+        }
+      },
+      "render_input": {
+        "path": "render-inputs/03.png",
+        "sha256": null,
+        "crop": [
+          80,
+          0,
+          864,
+          1536
+        ],
+        "scope": null,
+        "review": {
+          "status": "pending",
+          "by": null,
+          "date": null,
+          "note": null
+        }
+      },
+      "selected_clip": {
+        "path": "clips/03.mp4",
+        "sha256": null,
+        "scope": null,
+        "review": {
+          "status": "pending",
+          "by": null,
+          "date": null,
+          "note": null
+        }
+      },
+      "evidence_scene": "TINDERA-03"
+    },
+    {
+      "id": "04",
+      "start_cs": 380,
+      "end_cs": 573,
+      "beat": "Prepare halo-halo",
+      "scene": null,
+      "season": null,
+      "lighting": null,
+      "local_detail": null,
+      "reference_ids": [],
+      "unverified_details": [
+        "Original photos, visible layout and likeness approval pending."
+      ],
+      "camera": null,
+      "main_action": null,
+      "background_actions": [],
+      "ambient_motion": null,
+      "still": {
+        "path": "stills/04.png",
+        "sha256": null,
+        "scope": null,
+        "visual_review": {
+          "status": "pending",
+          "by": null,
+          "date": null,
+          "note": null
+        },
+        "character_review": {
+          "status": "pending",
+          "by": null,
+          "date": null,
+          "note": null
+        },
+        "environment_review": {
+          "status": "pending",
+          "by": null,
+          "date": null,
+          "note": null
+        }
+      },
+      "render_input": {
+        "path": "render-inputs/04.png",
+        "sha256": null,
+        "crop": [
+          80,
+          0,
+          864,
+          1536
+        ],
+        "scope": null,
+        "review": {
+          "status": "pending",
+          "by": null,
+          "date": null,
+          "note": null
+        }
+      },
+      "selected_clip": {
+        "path": "clips/04.mp4",
+        "sha256": null,
+        "scope": null,
+        "review": {
+          "status": "pending",
+          "by": null,
+          "date": null,
+          "note": null
+        }
+      },
+      "evidence_scene": "TINDERA-04"
+    },
+    {
+      "id": "05",
+      "start_cs": 573,
+      "end_cs": 711,
+      "beat": "Turn a barbecue skewer",
+      "scene": null,
+      "season": null,
+      "lighting": null,
+      "local_detail": null,
+      "reference_ids": [],
+      "unverified_details": [
+        "Original photos, visible layout and likeness approval pending."
+      ],
+      "camera": null,
+      "main_action": null,
+      "background_actions": [],
+      "ambient_motion": null,
+      "still": {
+        "path": "stills/05.png",
+        "sha256": null,
+        "scope": null,
+        "visual_review": {
+          "status": "pending",
+          "by": null,
+          "date": null,
+          "note": null
+        },
+        "character_review": {
+          "status": "pending",
+          "by": null,
+          "date": null,
+          "note": null
+        },
+        "environment_review": {
+          "status": "pending",
+          "by": null,
+          "date": null,
+          "note": null
+        }
+      },
+      "render_input": {
+        "path": "render-inputs/05.png",
+        "sha256": null,
+        "crop": [
+          80,
+          0,
+          864,
+          1536
+        ],
+        "scope": null,
+        "review": {
+          "status": "pending",
+          "by": null,
+          "date": null,
+          "note": null
+        }
+      },
+      "selected_clip": {
+        "path": "clips/05.mp4",
+        "sha256": null,
+        "scope": null,
+        "review": {
+          "status": "pending",
+          "by": null,
+          "date": null,
+          "note": null
+        }
+      },
+      "evidence_scene": "TINDERA-05"
+    },
+    {
+      "id": "06",
+      "start_cs": 711,
+      "end_cs": 849,
+      "beat": "Ladle taho",
+      "scene": null,
+      "season": null,
+      "lighting": null,
+      "local_detail": null,
+      "reference_ids": [],
+      "unverified_details": [
+        "Original photos, visible layout and likeness approval pending."
+      ],
+      "camera": null,
+      "main_action": null,
+      "background_actions": [],
+      "ambient_motion": null,
+      "still": {
+        "path": "stills/06.png",
+        "sha256": null,
+        "scope": null,
+        "visual_review": {
+          "status": "pending",
+          "by": null,
+          "date": null,
+          "note": null
+        },
+        "character_review": {
+          "status": "pending",
+          "by": null,
+          "date": null,
+          "note": null
+        },
+        "environment_review": {
+          "status": "pending",
+          "by": null,
+          "date": null,
+          "note": null
+        }
+      },
+      "render_input": {
+        "path": "render-inputs/06.png",
+        "sha256": null,
+        "crop": [
+          80,
+          0,
+          864,
+          1536
+        ],
+        "scope": null,
+        "review": {
+          "status": "pending",
+          "by": null,
+          "date": null,
+          "note": null
+        }
+      },
+      "selected_clip": {
+        "path": "clips/06.mp4",
+        "sha256": null,
+        "scope": null,
+        "review": {
+          "status": "pending",
+          "by": null,
+          "date": null,
+          "note": null
+        }
+      },
+      "evidence_scene": "TINDERA-06"
+    },
+    {
+      "id": "07",
+      "start_cs": 849,
+      "end_cs": 1033,
+      "beat": "Laugh with customers",
+      "scene": null,
+      "season": null,
+      "lighting": null,
+      "local_detail": null,
+      "reference_ids": [],
+      "unverified_details": [
+        "Original photos, visible layout and likeness approval pending."
+      ],
+      "camera": null,
+      "main_action": null,
+      "background_actions": [],
+      "ambient_motion": null,
+      "still": {
+        "path": "stills/07.png",
+        "sha256": null,
+        "scope": null,
+        "visual_review": {
+          "status": "pending",
+          "by": null,
+          "date": null,
+          "note": null
+        },
+        "character_review": {
+          "status": "pending",
+          "by": null,
+          "date": null,
+          "note": null
+        },
+        "environment_review": {
+          "status": "pending",
+          "by": null,
+          "date": null,
+          "note": null
+        }
+      },
+      "render_input": {
+        "path": "render-inputs/07.png",
+        "sha256": null,
+        "crop": [
+          80,
+          0,
+          864,
+          1536
+        ],
+        "scope": null,
+        "review": {
+          "status": "pending",
+          "by": null,
+          "date": null,
+          "note": null
+        }
+      },
+      "selected_clip": {
+        "path": "clips/07.mp4",
+        "sha256": null,
+        "scope": null,
+        "review": {
+          "status": "pending",
+          "by": null,
+          "date": null,
+          "note": null
+        }
+      },
+      "evidence_scene": "TINDERA-07"
+    },
+    {
+      "id": "08",
+      "start_cs": 1033,
+      "end_cs": 1200,
+      "beat": "Close the store",
+      "scene": null,
+      "season": null,
+      "lighting": null,
+      "local_detail": null,
+      "reference_ids": [],
+      "unverified_details": [
+        "Original photos, visible layout and likeness approval pending."
+      ],
+      "camera": null,
+      "main_action": null,
+      "background_actions": [],
+      "ambient_motion": null,
+      "still": {
+        "path": "stills/08.png",
+        "sha256": null,
+        "scope": null,
+        "visual_review": {
+          "status": "pending",
+          "by": null,
+          "date": null,
+          "note": null
+        },
+        "character_review": {
+          "status": "pending",
+          "by": null,
+          "date": null,
+          "note": null
+        },
+        "environment_review": {
+          "status": "pending",
+          "by": null,
+          "date": null,
+          "note": null
+        }
+      },
+      "render_input": {
+        "path": "render-inputs/08.png",
+        "sha256": null,
+        "crop": [
+          80,
+          0,
+          864,
+          1536
+        ],
+        "scope": null,
+        "review": {
+          "status": "pending",
+          "by": null,
+          "date": null,
+          "note": null
+        }
+      },
+      "selected_clip": {
+        "path": "clips/08.mp4",
+        "sha256": null,
+        "scope": null,
+        "review": {
+          "status": "pending",
+          "by": null,
+          "date": null,
+          "note": null
+        }
+      },
+      "evidence_scene": "TINDERA-08"
+    }
+  ],
+  "shared_reference_register": "../../shared-references.json"
+}

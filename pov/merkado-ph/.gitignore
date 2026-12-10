@@ -1,0 +1,6 @@
+/references/*/*
+!/references/*/.gitkeep
+/episodes/*/stills/*
+!/episodes/*/stills/.gitkeep
+/episodes/*/exports/v2/*
+!/episodes/*/exports/v2/.gitkeep

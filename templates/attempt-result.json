@@ -1,0 +1,16 @@
+{
+  "schema_version": 2,
+  "attempt_id": null,
+  "outcome": null,
+  "actual_cost": null,
+  "output": {
+    "path": null,
+    "sha256": null
+  },
+  "review": {
+    "status": "pending",
+    "by": null,
+    "date": null,
+    "note": null
+  }
+}

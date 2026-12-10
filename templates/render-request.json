@@ -1,0 +1,145 @@
+{
+  "schema_version": 2,
+  "attempt_id": null,
+  "status": "draft",
+  "purpose": "production",
+  "configuration": {
+    "route": "multi_reference",
+    "provider": null,
+    "model": null,
+    "mode": null,
+    "attachment_method": null,
+    "resolution": null,
+    "style_sha256": null,
+    "tagged_prompt": true
+  },
+  "qualification": null,
+  "duration_seconds": 12,
+  "aspect_ratio": "9:16",
+  "audio": "off",
+  "capabilities": {
+    "documentation": null,
+    "pricing_evidence": null,
+    "verified_on": null,
+    "minimum_seconds": null,
+    "maximum_seconds": null,
+    "reference_limit": null,
+    "resolutions": [],
+    "aspect_ratios": [],
+    "silent": null,
+    "actual_start_frame": null,
+    "prompt_limit": null
+  },
+  "prompt": {
+    "path": "workflow-v2/video-prompt.txt",
+    "sha256": null
+  },
+  "references": [
+    {
+      "shot_id": "01",
+      "path": "render-inputs/01.png",
+      "sha256": null,
+      "uploaded_to_library": false,
+      "attached_to_request": false,
+      "provider_asset_id": null,
+      "actual_reference_label": null,
+      "thumbnail_verified": false,
+      "all_required_mentions_verified": false
+    },
+    {
+      "shot_id": "02",
+      "path": "render-inputs/02.png",
+      "sha256": null,
+      "uploaded_to_library": false,
+      "attached_to_request": false,
+      "provider_asset_id": null,
+      "actual_reference_label": null,
+      "thumbnail_verified": false,
+      "all_required_mentions_verified": false
+    },
+    {
+      "shot_id": "03",
+      "path": "render-inputs/03.png",
+      "sha256": null,
+      "uploaded_to_library": false,
+      "attached_to_request": false,
+      "provider_asset_id": null,
+      "actual_reference_label": null,
+      "thumbnail_verified": false,
+      "all_required_mentions_verified": false
+    },
+    {
+      "shot_id": "04",
+      "path": "render-inputs/04.png",
+      "sha256": null,
+      "uploaded_to_library": false,
+      "attached_to_request": false,
+      "provider_asset_id": null,
+      "actual_reference_label": null,
+      "thumbnail_verified": false,
+      "all_required_mentions_verified": false
+    },
+    {
+      "shot_id": "05",
+      "path": "render-inputs/05.png",
+      "sha256": null,
+      "uploaded_to_library": false,
+      "attached_to_request": false,
+      "provider_asset_id": null,
+      "actual_reference_label": null,
+      "thumbnail_verified": false,
+      "all_required_mentions_verified": false
+    },
+    {
+      "shot_id": "06",
+      "path": "render-inputs/06.png",
+      "sha256": null,
+      "uploaded_to_library": false,
+      "attached_to_request": false,
+      "provider_asset_id": null,
+      "actual_reference_label": null,
+      "thumbnail_verified": false,
+      "all_required_mentions_verified": false
+    },
+    {
+      "shot_id": "07",
+      "path": "render-inputs/07.png",
+      "sha256": null,
+      "uploaded_to_library": false,
+      "attached_to_request": false,
+      "provider_asset_id": null,
+      "actual_reference_label": null,
+      "thumbnail_verified": false,
+      "all_required_mentions_verified": false
+    },
+    {
+      "shot_id": "08",
+      "path": "render-inputs/08.png",
+      "sha256": null,
+      "uploaded_to_library": false,
+      "attached_to_request": false,
+      "provider_asset_id": null,
+      "actual_reference_label": null,
+      "thumbnail_verified": false,
+      "all_required_mentions_verified": false
+    }
+  ],
+  "binding_review": {
+    "status": "pending",
+    "by": null,
+    "date": null,
+    "note": null
+  },
+  "cost": {
+    "unit": null,
+    "quote": null,
+    "approved_limit": null
+  },
+  "spend_review": {
+    "status": "pending",
+    "by": null,
+    "date": null,
+    "note": null
+  },
+  "approval_scope": null
+}

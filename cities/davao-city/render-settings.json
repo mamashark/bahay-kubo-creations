@@ -1,0 +1,36 @@
+{
+  "status": "awaiting_approval",
+  "provider": "MiniMax",
+  "model": "MiniMax-H3",
+  "mode": "reference-to-video",
+  "prompt_file": "video-prompt.txt",
+  "prompt_max_characters": 7000,
+  "duration_seconds": 12,
+  "aspect_ratio": "9:16",
+  "preferred_resolution": "2K",
+  "fallback_resolution": "768P",
+  "generate_audio": false,
+  "edit": {
+    "cut_type": "hard",
+    "reference_frame_rate": 24,
+    "review_cuts_in_editor": true,
+    "output_color": "SDR",
+    "raw_output_file": "exports/raw.mp4"
+  },
+  "reference_stills": {
+    "width": 1024,
+    "height": 1536,
+    "center_crop_preview": { "x": 80, "y": 0, "width": 864, "height": 1536 },
+    "binding": "Attach all eight as ordered reference images after approval. Replace each placeholder occurrence with its matching UI reference chip if required."
+  },
+  "shots": [
+    { "start_seconds": 0.00, "end_seconds": 1.34, "location": "Davao City Hall", "reference": "@Image 1", "file": "stills/01.png", "camera": "upward crane", "lighting": "daylight" },
+    { "start_seconds": 1.34, "end_seconds": 2.30, "location": "San Pedro Street", "reference": "@Image 2", "file": "stills/02.png", "camera": "forward tracking", "lighting": "daylight" },
+    { "start_seconds": 2.30, "end_seconds": 3.80, "location": "USeP Obrero Campus", "reference": "@Image 3", "file": "stills/03.png", "camera": "upward crane", "lighting": "daylight" },
+    { "start_seconds": 3.80, "end_seconds": 5.73, "location": "Bankerohan Public Market", "reference": "@Image 4", "file": "stills/04.png", "camera": "locked", "lighting": "daylight" },
+    { "start_seconds": 5.73, "end_seconds": 7.11, "location": "People's Park", "reference": "@Image 5", "file": "stills/05.png", "camera": "upward crane", "lighting": "sunset" },
+    { "start_seconds": 7.11, "end_seconds": 8.49, "location": "Kadayawan Festival", "reference": "@Image 6", "file": "stills/06.png", "camera": "upward crane", "lighting": "daylight in source; evening originally planned" },
+    { "start_seconds": 8.49, "end_seconds": 10.33, "location": "Roxas Night Market", "reference": "@Image 7", "file": "stills/07.png", "camera": "upward crane", "lighting": "night" },
+    { "start_seconds": 10.33, "end_seconds": 12.00, "location": "Jack's Ridge", "reference": "@Image 8", "file": "stills/08.png", "camera": "upward crane", "lighting": "night" }
+  ]
+}

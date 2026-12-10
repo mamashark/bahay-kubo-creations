@@ -1,0 +1,23 @@
+{
+  "configuration": {
+    "route": "multi_reference",
+    "provider": null,
+    "model": null,
+    "mode": null,
+    "attachment_method": null,
+    "resolution": null,
+    "style_sha256": null,
+    "tagged_prompt": true
+  },
+  "result": "pending",
+  "evidence": {
+    "path": null,
+    "sha256": null
+  },
+  "review": {
+    "status": "pending",
+    "by": null,
+    "date": null,
+    "note": null
+  }
+}
