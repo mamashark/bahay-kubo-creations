@@ -15,4 +15,6 @@ python3 -B scripts/studio.py status projects/my-memory
 
 Local tools use Python 3.9+ on macOS or Linux. FFmpeg and FFprobe are used for crops, assembly and frame review. The CLI packages approved assets, checks the local request and records production history. Provider submission requires explicit authorization in the connected ChatGPT session or web interface. The historical `preflight.py`, `compile_reel.py` and `review_frames.py` commands remain available.
 
+The eight reusable Studio Skills live under `.agents/skills/`. See the [portable plugin guide](playbook/PORTABLE-PLUGIN.md) for private reproducible packaging, local Codex qualification and the Work pilot procedure.
+
 Keep approved media, original photos, request evidence, raw renders, customer data and the original source PDF in private backed-up storage. Use ignored local manifests for private working details. See [publishing and archival](playbook/PUBLISH-ARCHIVE.md) and the [implementation report](playbook/IMPLEMENTATION.md).

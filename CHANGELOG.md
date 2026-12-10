@@ -2,6 +2,8 @@
 
 ## Unreleased · Studio v3 checkpoint
 
+- Added deterministic private packaging for all eight Studio Skills, with a pinned Git source, a portable manifest, generated checkout-aware instructions and independent provenance. Qualified local Codex installation, explicit instruction loading, rollback and uninstall. Documented the separately authorized Work pilot.
+
 - Added repository-scoped `bkc-post-production` and `bkc-publishing` skills for deterministic local finishing, original preservation, archive verification and separate creative and GitHub release gates. Verified local discovery and explicit instruction loading, and documented the Phase 5 portable plugin proposal.
 
 - Added repository-scoped `bkc-higgsfield` and `bkc-qa` skills for approved render handoffs, verified request binding, scoped spending, receipt reconciliation and still and video QA. Verified local discovery and explicit instruction loading, and exercised binding, approval and QA failure scenarios.
