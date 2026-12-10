@@ -23,10 +23,20 @@ This checkpoint covers the local Studio v2 framework, Workflow v3 render handoff
 
 The local collaboration setup is complete. Use the [collaboration protocol](COLLABORATION.md) and [production queue](handover/PRODUCTION-QUEUE.md) for ownership and dependencies. Read the relevant [Work to Codex](handover/WORK-TO-CODEX.md) and [Codex to Work](handover/CODEX-TO-WORK.md) entries before starting.
 
+## Reusable Studio Skills · Phase 1
+
+Codex owns the skills milestone. [bkc-studio](.agents/skills/bkc-studio/SKILL.md) routes new, resumed and inspected productions to the applicable gates. [bkc-handover](.agents/skills/bkc-handover/SKILL.md) handles shared file claims, transfers and acknowledgements. Both use the existing playbook, templates and CLI. Alternate formats can follow an operator-approved manual timeline. The current CLI validates `standard-12s`.
+
+The local Codex app server discovered both skills at repository scope. An explicit skill input for each loaded its instructions in a loopback request. The check used a local stub and exercised no hosted model or Work runtime. Both skill files passed YAML and reference checks, and all 21 Studio tests passed.
+
+Keep the repository skill files canonical. For a future Work pilot, package the exact reviewed skill files from a pinned repository revision as a skills-only portable plugin. Verify Work workspace eligibility, discovery and access to the authorized repository context separately. Where Work cannot reach the checkout, use approved excerpts or hand the local check to Codex. No Work package has been built or installed. [OpenAI plugin packaging](https://developers.openai.com/plugins/build/plugins)
+
+The next proposed increment is storyboard and visual production. The operator owns the decision to begin it. [Production queue](handover/PRODUCTION-QUEUE.md)
+
 ## Resume production
 
 1. Reopen this repository and restore the private backup if needed. Keep the originals in the Merkado reference library and the ignored shared register, per-episode manifest overrides, stills, prepared crops, renders and exports in their established paths. The public Suki project manifest is a draft snapshot; the local override points at the v4 board. The local Tindera override points at its v2 draft.
-2. Check each local project. At this checkpoint both report `Brief needs audience`. Fill the local brief and budget where needed, then resolve the G1/G2 evidence and storyboard reviews. Record approvals only after human review of the current scope.
+2. Check each local project. Phase 1 read-only checks returned `Brief needs audience` for both The Suki and The Tindera. Fill the local brief and budget where needed, then resolve the G1/G2 evidence and storyboard reviews. Record approvals only after human review of the current scope.
 
    ```sh
    suki=pov/merkado-ph/episodes/01-the-suki

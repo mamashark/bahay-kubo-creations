@@ -2,6 +2,8 @@
 
 ## Unreleased · Studio v3 checkpoint
 
+- Added repository-scoped `bkc-studio` and `bkc-handover` skills for production routing and Work/Codex coordination. Verified local Codex discovery and explicit skill loading. Recorded the Work distribution proposal and both existing Merkado brief blockers.
+
 - Established shared task ownership, directional handovers and a five-item production queue. Preserved the Suki handover history and recorded local verification of the recovered original alongside the silent master.
 
 - Preserved the original City Reel production method, fixed cut grid, PS2 style lock, finishing presets and Davao source material. The Davao case study records the successful actual-reference attachment method and the two earlier media-library-only attempts.

@@ -17,3 +17,9 @@ Codex completed the local documentation setup and moved both handovers into this
 Codex reviewed the collaboration protocol against Workflow v3 and ran all 21 Studio tests successfully. The Suki original and silent master matched the checksums and FFprobe metadata in the private production record. The Git audit confirmed their exclusion and the exclusion of private production assets and records. The public handover refers to the alternate likeness concept without identifying the reference subject.
 
 Work owns The Suki editorial review. The operator owns rights and release decisions and approval to publish this Git checkpoint. Route A still requires a reviewed pilot.
+
+## 2026-12-10 · Reusable Studio Skills Phase 1
+
+Codex added the repository entry point and handover procedure. Both were discovered at repository scope and explicitly loaded by the local Codex app server against a loopback stub. All 21 Studio tests passed. Read-only status checks returned `Brief needs audience` for both The Suki and The Tindera. The operator still owns the missing audience decisions and production approvals.
+
+The operator owns review of Phase 1 and the decision to start the storyboard and visual production skills. Work can use the existing repository procedures with authorized access. Native Work access and invocation are pending a separate pilot from the same canonical skill files. [Development status](../DEVELOPMENT-STATUS.md#reusable-studio-skills--phase-1)
