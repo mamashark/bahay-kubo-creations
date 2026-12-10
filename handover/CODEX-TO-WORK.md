@@ -29,3 +29,9 @@ The operator owns review of Phase 1 and the decision to start the storyboard and
 Codex published Phase 1 as `89335a3` and verified GitHub `main` before creating the storyboard and visual production skills. Both new skills were discovered and explicitly loaded by the local Codex app server against a loopback stub. Scenario checks exercised missing evidence, proposed staging, alternate timing, crop geometry and missing approvals. All 21 Studio tests passed.
 
 Both Merkado audience definitions remain pending explicit operator approval. Work can use the existing production procedures with authorized repository access. Native Work invocation remains pending a separate pilot. The operator owns Phase 2 review and approval to commit or push this checkpoint. [Development status](../DEVELOPMENT-STATUS.md#reusable-studio-skills--phase-2)
+
+## 2026-12-10 · Reusable Studio Skills Phase 3
+
+Codex published Phase 2 as `338b59e` and verified live GitHub `main` before implementing the Higgsfield and QA skills. Both skills were discovered and explicitly loaded by Codex against a loopback stub. All 21 Studio tests passed. Targeted checks covered reference binding, hash and approval failures, reservation and reconciliation, delivery duration, audio, missing-cut evidence and review coverage.
+
+Work owns any future connected capability and actual binding check and The Suki's editorial playback review. Codex owns local scopes, reservations, receipts and technical validation. The operator owns the two unresolved Merkado audience definitions, any live pilot approvals and Phase 3 publication. No provider session, media transfer or generation was exercised. Native Work discovery and live Route A qualification remain pending. [Development status](../DEVELOPMENT-STATUS.md#reusable-studio-skills--phase-3)

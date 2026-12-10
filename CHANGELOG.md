@@ -2,6 +2,8 @@
 
 ## Unreleased · Studio v3 checkpoint
 
+- Added repository-scoped `bkc-higgsfield` and `bkc-qa` skills for approved render handoffs, verified request binding, scoped spending, receipt reconciliation and still and video QA. Verified local discovery and explicit instruction loading, and exercised binding, approval and QA failure scenarios.
+
 - Added repository-scoped `bkc-storyboard` and `bkc-visual-production` skills for creative planning, reference evidence, visual continuity, individual still approval and native crop preparation. Verified local discovery and explicit instruction loading, and exercised representative city, POV and alternate-format checks.
 
 - Added repository-scoped `bkc-studio` and `bkc-handover` skills for production routing and Work/Codex coordination. Verified local Codex discovery and explicit skill loading. Recorded the Work distribution proposal and both existing Merkado brief blockers.

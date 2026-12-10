@@ -39,12 +39,20 @@ Phase 1 was published as `89335a3`. Local `main` and GitHub `main` were verified
 
 Codex discovered both skills at repository scope and loaded each skill explicitly against a loopback stub. Local scenario checks covered a Documentary city reel without authentic evidence, a mixed-view Memory Reconstruction POV with proposed staging, a three-shot alternate timeline, and crop geometry and approval failures. The Suki shot 06 crop proposal matched the recorded dimensions and rectangle. All 21 Studio tests passed. Hosted model behavior, Work installation and Work invocation remain untested. The repository files remain the canonical source for any future Work package.
 
-Phase 2 is ready for operator review as a local checkpoint. Its commit and publication approval are pending. The next proposed skills are Higgsfield and QA. [Production queue](handover/PRODUCTION-QUEUE.md)
+Phase 2 was published as `338b59e`. Local `HEAD` and live `origin/main` matched before Phase 3 edits began.
+
+## Reusable Studio Skills · Phase 3
+
+[bkc-higgsfield](.agents/skills/bkc-higgsfield/SKILL.md) routes qualified provider attempts from live capability checks and exact reference binding through scoped cost approval, submission reconciliation and result registration. [bkc-qa](.agents/skills/bkc-qa/SKILL.md) covers still and video reviews, evidence coverage, defect severity and deterministic finishing. Both use the established playbook and Workflow v3. Work owns the connected provider session and editorial review. Codex owns local technical checks and records. The operator owns approvals.
+
+Codex discovered both skills at repository scope and loaded their instructions explicitly against a loopback stub. Synthetic checks rejected missing, wrong and transposed bindings, stale hashes or approvals, changed quotes and incorrect request duration. All 21 Studio tests passed, including ambiguous submission handling. Read-only checks distinguished The Suki's 12.25-second original with audio from its 12-second silent master and confirmed the expected master cut detections. Synthetic QA reporting separated a missing cut detection from an established missing scene and a sample-only review from complete playback coverage. No new editorial sign-off was recorded. Hosted skill behavior, native Work availability and live Route A qualification remain unverified.
+
+Phase 3 is local and awaits separate operator approval to commit or push. Post-production and publishing are the next proposed skill increment. [Production queue](handover/PRODUCTION-QUEUE.md)
 
 ## Resume production
 
 1. Reopen this repository and restore the private backup if needed. Keep the originals in the Merkado reference library and the ignored shared register, per-episode manifest overrides, stills, prepared crops, renders and exports in their established paths. The public Suki project manifest is a draft snapshot; the local override points at the v4 board. The local Tindera override points at its v2 draft.
-2. Check each local project. Phase 2 read-only checks again returned `Brief needs audience` for both The Suki and The Tindera. Record the audience in each local brief only after the operator explicitly approves its definition. Complete remaining brief and budget inputs, then resolve the G1/G2 evidence and storyboard reviews. Record approvals only after human review of the current scope.
+2. Check each local project. Phase 3 read-only checks again returned `Brief needs audience` for both The Suki and The Tindera. Record the audience in each local brief only after the operator explicitly approves its definition. Complete remaining brief and budget inputs, then resolve the G1/G2 evidence and storyboard reviews. Record approvals only after human review of the current scope.
 
    ```sh
    suki=pov/merkado-ph/episodes/01-the-suki
