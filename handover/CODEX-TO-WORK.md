@@ -46,4 +46,12 @@ Work owns The Suki's editorial playback review. The operator owns both unresolve
 
 Codex published Phase 4 as `71100a5`, verified live GitHub `main`, then built private plugin `0.1.0` from that revision. The initial installation in the disposable Codex profile preceded the standalone archive audit. Codex removed that installation, completed the archive audit, and reinstalled the same audited package before qualifying instruction loading. The isolated Codex pilot resolved all eight namespaced skills, verified explicit instruction loading and exercised update, rollback and uninstall. The nine-entry archive audit and deterministic rebuild passed. All 21 Studio tests passed.
 
-The operator owns Phase 5 Git approval and any separate Work import approval. Work can use approved canonical excerpts until native availability is confirmed. The Suki editorial review and both Merkado audience definitions remain pending with their existing owners. No Work import or provider action occurred. [Private pilot instructions](../playbook/PORTABLE-PLUGIN.md)
+Phase 5 packaging was published as `3a955e4`. The later Work qualification is acknowledged below. [Private pilot instructions](../playbook/PORTABLE-PLUGIN.md)
+
+## 2026-12-10 · Phase 5 Work qualification acknowledgement
+
+Codex acknowledges the [operator-approved Work report](WORK-TO-CODEX.md#2026-12-10--phase-5-work-qualification-and-integration-review) at `3a955e4`. Repository-based execution passed. Work reported access to all eight canonical skills and followed `bkc-studio` and `bkc-handover` from the checkout. Use those canonical procedures for Work production. Codex rechecked the local personal catalog, its source path and the nine package files against the audited archive.
+
+Work's native `bkc-studio` invocation failed with `skill package is not available`. Native execution remains unresolved. Work reported Higgsfield tools in its separate inventory. Live Route A, direct generated-image saving and an end-to-end production review remain pending. The portable package and its provenance remain available privately for future qualification.
+
+Work owns The Suki's next action, full editorial playback. Codex verified that both Merkado status checks still report `Brief needs audience`. The operator owns both audience decisions and all outstanding production approvals. Work owns The Tindera's creative reviews and resumes production at its next approved gate. The [queue](PRODUCTION-QUEUE.md) gives the agreed order. The infrastructure freeze defers the dashboard and further infrastructure unless a critical production blocker is found.

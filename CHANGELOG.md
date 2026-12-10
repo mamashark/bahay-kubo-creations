@@ -1,6 +1,11 @@
 # Changelog
 
-## Unreleased · Studio v3 checkpoint
+## Unreleased · Phase 5 integration review
+
+- Accepted repository-based ChatGPT Work execution at `3a955e4`. Work accessed all eight canonical skills and followed the studio and handover procedures. Recorded the failed native invocation as an open compatibility issue and kept the audited portable plugin available for future qualification.
+- Completed the bidirectional Work/Codex handover and set the production order for the infrastructure freeze. Direct image saving, live Route A and end-to-end production review remain pending.
+
+## Studio v3 checkpoint
 
 - Added deterministic private packaging for all eight Studio Skills, with a pinned Git source, a portable manifest, generated checkout-aware instructions and independent provenance. Qualified local Codex installation, explicit instruction loading, rollback and uninstall. Documented the separately authorized Work pilot.
 
@@ -12,7 +17,7 @@
 
 - Added repository-scoped `bkc-studio` and `bkc-handover` skills for production routing and Work/Codex coordination. Verified local Codex discovery and explicit skill loading. Recorded the Work distribution proposal and both existing Merkado brief blockers.
 
-- Established shared task ownership, directional handovers and a five-item production queue. Preserved the Suki handover history and recorded local verification of the recovered original alongside the silent master.
+- Established shared task ownership, directional handovers and a prioritized production queue. Preserved the Suki handover history and recorded local verification of the recovered original alongside the silent master.
 
 - Preserved the original City Reel production method, fixed cut grid, PS2 style lock, finishing presets and Davao source material. The Davao case study records the successful actual-reference attachment method and the two earlier media-library-only attempts.
 - Extended Studio v2 with Documentary, Memory Reconstruction and Fictional Storytelling. Added shared Merkado scene references, evidence classifications and episode-specific review.
