@@ -13,14 +13,15 @@ import tempfile
 import unittest
 from unittest.mock import patch
 import zlib
+from zipfile import ZipFile
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "scripts"))
 
 from compile_reel import FFMPEG, frame_boundaries, probe
 import studio
 from studio_manifest import (
-    PRESETS, SHOT_IDS, digest, fingerprint, load_project, png_size, read_json,
-    request_scope, storyboard_scope, validate_request, validate_sources,
+    PRESETS, SHOT_IDS, binding_scope, digest, fingerprint, load_project, png_size, quote_scope,
+    read_json, request_scope, storyboard_scope, validate_request, validate_sources,
 )
 
 PASS = {"status": "pass", "by": "Synthetic tester", "date": "2026-01-01", "note": "Fixture only"}
@@ -130,6 +131,29 @@ class StudioTest(unittest.TestCase):
     def gate(self, request):
         validate_request(self.project, self.data, self.shots, request, self.root)
 
+    def workflow_request(self, key="plugin-pilot"):
+        self.cli("prepare-v3", "example", key, "--route", "A", "--untagged")
+        path = self.project / f"private/workflow-v3/{key}/request.local.json"
+        request = read_json(path)
+        request.update(status="ready", capability_review=PASS, binding_review=PASS, spend_review=PASS)
+        request["configuration"].update(mode="Fixture reference mode", attachment_method="Fixture ordered IDs",
+                                        audio_strategy="strip_locally")
+        request["capabilities"].update(documentation="Fixture catalogue", verified_on=PASS["date"],
+                                       pricing_evidence="Fixture live quote", prompt_limit=5000, native_audio=True)
+        request["cost"].update(quote="3", approved_limit="4")
+        for field in ("binding_evidence", "quote_evidence"):
+            evidence = path.with_name(field + ".txt")
+            evidence.write_text(f"Synthetic {field}", encoding="utf-8")
+            request[field] = {"path": evidence.relative_to(self.project).as_posix(), "sha256": digest(evidence)}
+        for index, row in enumerate(request["references"], 1):
+            row.update(provider_asset_id=f"asset-{index}", actual_reference_label=f"slot {index}",
+                       thumbnail_verified=True, attached_to_request=True, uploaded_to_library=True)
+        request["binding_scope"] = binding_scope(request)
+        request["quote_scope"] = quote_scope(request)
+        request["approval_scope"] = request_scope(request)
+        write(path, request)
+        return path.relative_to(self.project).as_posix(), request
+
     def test_scaffold_all_presets_and_draft_status(self):
         for preset in PRESETS:
             self.cli("new", preset, "--preset", preset, "--title", preset)
@@ -138,6 +162,38 @@ class StudioTest(unittest.TestCase):
             self.assertEqual(data["preset"], preset)
         self.cli("status", "example", error="Brief needs audience")
         self.cli("new", "example", "--preset", "city", "--title", "Overwrite", error="File exists")
+
+    def test_reference_fidelity_modes_and_legacy_scope(self):
+        self.cli("new", "memory", "--preset", "pov", "--title", "Memory",
+                 "--fidelity", "memory_reconstruction")
+        data, _, _ = load_project(self.root / "memory")
+        self.assertEqual(data["reference_fidelity_mode"], "memory_reconstruction")
+
+        legacy = deepcopy(self.data)
+        del legacy["reference_fidelity_mode"]
+        baseline = storyboard_scope(legacy, self.shots, self.refs)
+        legacy["reference_fidelity_mode"] = "documentary"
+        self.assertNotEqual(baseline, storyboard_scope(legacy, self.shots, self.refs))
+        self.data["reference_fidelity_mode"] = "unknown"
+        self.save()
+        self.cli("status", "example", error="Unknown reference fidelity mode")
+        self.data["reference_fidelity_mode"] = "memory_reconstruction"
+        self.shots["01"]["reference_evidence"]["wrong_category"] = ["fixture"]
+        self.save()
+        self.cli("status", "example", error="Invalid reference evidence categories")
+
+    def test_fictional_shot_can_use_approved_spec_without_source_photo(self):
+        self.approve_sources()
+        self.shots["01"]["reference_ids"] = []
+        self.refresh_story()
+        with self.assertRaisesRegex(ValueError, "no authentic source reference"):
+            self.sources()
+        self.data["reference_fidelity_mode"] = "fictional_storytelling"
+        self.refresh_story()
+        # A fictional scene clears the source gate but still needs a reviewed still.
+        self.shots["01"]["still"]["visual_review"] = dict(PASS, status="pending")
+        with self.assertRaisesRegex(ValueError, "visual_review"):
+            self.sources()
 
     def test_duplicate_ids_mapping_and_bad_timeline(self):
         shot = self.shots["02"]
@@ -195,6 +251,71 @@ class StudioTest(unittest.TestCase):
         still["sha256"] = digest(path)
         with self.assertRaisesRegex(ValueError, "1024x1536"):
             self.sources()
+
+    def test_native_dimensions_must_match_png_and_bound_the_crop(self):
+        self.approve_sources()
+        shot = self.shots["06"]
+        still = shot["still"]
+        crop = shot["render_input"]
+        still["native_dimensions"] = [941, 1672]
+        crop["crop"] = [2, 4, 936, 1664]
+        self.save()
+        self.cli("status", "example", error="PNG is 1024x1536")
+
+        for rectangle in ([6, 4, 936, 1664], [2, 9, 936, 1664], [2, 4, 937, 1664]):
+            with self.subTest(rectangle=rectangle):
+                crop["crop"] = rectangle
+                self.save()
+                self.cli("scopes", "example", error="Invalid 9:16 crop rectangle in shot 06")
+
+    def test_crop_plan_uses_actual_dimensions_and_preserves_exact_portrait(self):
+        source = self.project / "stills" / "06.png"
+        for width, height, rectangle in (
+            (1024, 1536, [80, 0, 864, 1536]),
+            (941, 1672, [2, 4, 936, 1664]),
+            (900, 1600, [0, 0, 900, 1600]),
+            (900, 1580, [9, 6, 882, 1568]),
+        ):
+            with self.subTest(width=width, height=height):
+                png(source, 1, width, height)
+                path = source.relative_to(self.root).as_posix()
+                before = digest(source)
+                self.assertEqual(json.loads(self.cli("crop-plan", path)),
+                                 {"native_dimensions": [width, height], "crop": rectangle})
+                self.assertEqual(digest(source), before)
+        png(source, 1, 8, 16)
+        self.cli("crop-plan", source.relative_to(self.root).as_posix(), error="too small")
+
+    @unittest.skipUnless(MEDIA, "FFmpeg and FFprobe required")
+    def test_crop_and_validate_nondefault_native_dimensions(self):
+        self.approve_sources()
+        cases = (
+            ("06", [941, 1672], [2, 4, 936, 1664]),
+            ("08", [900, 1600], [0, 0, 900, 1600]),
+        )
+        for key, dimensions, rectangle in cases:
+            shot = self.shots[key]
+            still = shot["still"]
+            crop = shot["render_input"]
+            path = self.project / still["path"]
+            png(path, int(key), *dimensions)
+            still.update(native_dimensions=dimensions, sha256=digest(path))
+            still["scope"] = fingerprint({"still": still["sha256"], "storyboard": self.data["storyboard"]["scope"]})
+            crop["crop"] = rectangle
+            target = self.project / crop["path"]
+            target.unlink()
+            self.save()
+            self.cli("crop", "example", key)
+            self.assertEqual(png_size(target), tuple(rectangle[2:]))
+            self.assertEqual(digest(path), still["sha256"])
+            crop["sha256"] = digest(target)
+            crop["scope"] = fingerprint({"source": still["scope"], "crop": rectangle, "sha256": crop["sha256"]})
+        self.save()
+        output = self.cli("scopes", "example")
+        for key, _, _ in cases:
+            self.assertIn(f"{key} render_input.scope {self.shots[key]['render_input']['scope']}", output)
+        self.cli("status", "example")
+        self.cli("validate", "example")
 
     def test_changed_story_scope_and_external_reference(self):
         self.approve_sources()
@@ -293,6 +414,118 @@ class StudioTest(unittest.TestCase):
         self.assertEqual(frame_boundaries(24), [0, 32, 55, 91, 138, 171, 204, 248, 288])
         self.assertEqual(frame_boundaries(30), [0, 40, 69, 114, 172, 213, 255, 310, 360])
 
+    def test_workflow_handoffs_and_draft_gates(self):
+        self.cli("prepare-v3", "example", "unapproved", "--route", "A", error="Brief needs audience")
+        self.approve_sources()
+        self.cli("prompts", "example")
+        for route, keys, args in (("A", SHOT_IDS, ["--untagged"]), ("B", SHOT_IDS, []),
+                                  ("C", ["06"], ["--shot", "06"])):
+            with self.subTest(route=route):
+                key = f"handoff-{route.lower()}"
+                self.cli("prepare-v3", "example", key, "--route", route, *args)
+                directory = self.project / f"private/workflow-v3/{key}"
+                with ZipFile(directory / "render-ready.zip") as bundle:
+                    self.assertEqual(bundle.namelist(), ["prompt.txt", *[f"inputs/{s}.png" for s in keys],
+                                                         "references.json"])
+                    manifest = json.loads(bundle.read("references.json"))
+                    self.assertEqual(manifest, read_json(directory / "references.json"))
+                    self.assertEqual([row["shot_id"] for row in manifest["references"]], keys)
+                    for row in manifest["references"]:
+                        self.assertEqual(bundle.read(row["archive_path"]), (self.project / row["local_path"]).read_bytes())
+                        self.assertEqual(row["sha256"], self.shots[row["shot_id"]]["render_input"]["sha256"])
+                request = read_json(directory / "request.local.json")
+                self.assertEqual(request["status"], "draft")
+                self.assertTrue(all(not row["attached_to_request"] for row in request["references"]))
+                self.assertIsNone(request["cost"]["quote"])
+        self.cli("prepare-v3", "example", "handoff-a", "--route", "A", error="new private package ID")
+
+    def test_workflow_binding_quote_and_catalogue_changes(self):
+        self.approve_sources()
+        self.cli("prompts", "example")
+        path, request = self.workflow_request()
+        self.cli("validate", "example", "--request", path)
+        checks = (
+            ("references", 0, "attached_to_request", False, "missing verified request attachment"),
+            ("references", 0, "provider_asset_id", None, "actual plugin reference media ID"),
+            ("references", 0, "provider_asset_id", "asset-2", "must be distinct"),
+            ("references", 0, "provider_asset_id", "different", "binding review scope changed"),
+            ("configuration", None, "model", "different", "MiniMax H3 plugin catalogue entry"),
+            ("capabilities", None, "reference_limit", 8, "catalogue mismatch"),
+            ("cost", None, "quote", "3.5", "quote scope changed"),
+        )
+        for group, index, field, value, failure in checks:
+            with self.subTest(field=field, value=value):
+                changed = deepcopy(request)
+                row = changed[group] if index is None else changed[group][index]
+                row[field] = value
+                with self.assertRaisesRegex(ValueError, failure):
+                    self.gate(changed)
+
+    @unittest.skipUnless(MEDIA, "FFmpeg and FFprobe required")
+    def test_workflow_submission_reconciliation_results_and_qualification(self):
+        self.approve_sources()
+        self.cli("prompts", "example")
+        path, pilot = self.workflow_request()
+        key = pilot["attempt_id"]
+        second_path, second = self.workflow_request("production")
+        self.cli("register", "example", path)
+        attempt = self.project / "renders" / key
+        self.assertEqual(digest(attempt / "binding-evidence.evidence"), pilot["binding_evidence"]["sha256"])
+        self.cli("register", "example", second_path, error="Reconcile submission")
+        receipt = {"workflow_version": 3, "attempt_id": key, "request_scope": pilot["approval_scope"],
+                   "state": "ambiguous", "provider_job_id": None, "review": PASS}
+        receipt_path = self.project / "submission.local.json"
+        write(receipt_path, receipt)
+        self.cli("submission", "example", receipt_path.name, key)
+        self.cli("register", "example", second_path, error="Reconcile submission")
+        receipt.update(state="submitted", provider_job_id="job-1")
+        write(receipt_path, receipt)
+        self.cli("submission", "example", receipt_path.name, key)
+        self.cli("submission", "example", receipt_path.name, key, error="already recorded")
+        self.assertIn("A | submitted | job-1", self.cli("history", "example"))
+
+        output = attempt / "candidate.mp4"
+        self.make_clip(output, 24, 288, 120)
+        result = {"schema_version": 2, "attempt_id": key, "outcome": "approved",
+                  "provider_job_id": "wrong-job", "actual_cost": "3", "review": PASS,
+                  "output": {"path": output.relative_to(self.project).as_posix(), "sha256": digest(output)}}
+        result_path = self.project / "result.local.json"
+        write(result_path, result)
+        self.cli("result", "example", result_path.name, key, error="Result job ID does not match")
+        evidence = attempt / "visual.local.json"
+        checks = [{"shot_id": row["shot_id"], "source_sha256": row["sha256"], "review": PASS}
+                  for row in pilot["references"]]
+        assessment = {"output_sha256": digest(output), "review_fps": 24,
+                      "observed_boundaries": frame_boundaries(24), "shots": checks}
+        write(evidence, assessment)
+        result.update(provider_job_id="job-1", visual_evidence={"path": evidence.relative_to(self.project).as_posix(),
+                                                               "sha256": digest(evidence)})
+        write(result_path, result)
+        checks[0]["source_sha256"] = "wrong-crop"
+        write(evidence, assessment)
+        result["visual_evidence"]["sha256"] = digest(evidence)
+        write(result_path, result)
+        self.cli("result", "example", result_path.name, key, error="different source crop")
+        checks[0]["source_sha256"] = pilot["references"][0]["sha256"]
+        write(evidence, assessment)
+        result["visual_evidence"]["sha256"] = digest(evidence)
+        write(result_path, result)
+        self.cli("result", "example", result_path.name, key)
+        self.assertIn("Actual 3 | Reserved or unknown 0", self.cli("costs", "example"))
+
+        approved = attempt / "result.json"
+        qualification_path = self.project / "qualification.local.json"
+        write(qualification_path, {"configuration": second["configuration"], "result": "pass", "review": PASS,
+                                   "evidence": {"path": approved.relative_to(self.project).as_posix(),
+                                                "sha256": digest(approved)}})
+        second.update(purpose="production", qualification=qualification_path.name)
+        second["approval_scope"] = request_scope(second)
+        write(self.project / second_path, second)
+        self.cli("register", "example", second_path)
+        receipt.update(attempt_id="production", request_scope=second["approval_scope"])
+        write(receipt_path, receipt)
+        self.cli("submission", "example", receipt_path.name, "production", error="already belongs to another attempt")
+
     @unittest.skipUnless(MEDIA, "FFmpeg and FFprobe required")
     def test_assembly_pixels_on_both_sides_of_each_cut_and_short_clip(self):
         self.approve_sources()
@@ -322,6 +555,14 @@ class StudioTest(unittest.TestCase):
             subprocess.run([sys.executable, "-B", str(script), str(target), str(review), "--fps", str(fps)], check=True, capture_output=True)
             self.assertEqual(len(list(review.glob("*.png"))), 24)
             self.assertTrue((review / f"shot-08-last-f{grid[-1] - 1:04}.png").is_file())
+            if fps == 24:
+                observed = grid.copy()
+                observed[1] += 1
+                directory = self.root / "observed-cuts"
+                subprocess.run([sys.executable, "-B", str(script), str(target), str(directory),
+                                "--fps", str(fps), "--cuts", *map(str, observed)],
+                               check=True, capture_output=True)
+                self.assertTrue((directory / f"shot-02-first-f{observed[1]:04}.png").is_file())
         shot = self.shots["08"]
         row = shot["selected_clip"]
         path = self.project / row["path"]

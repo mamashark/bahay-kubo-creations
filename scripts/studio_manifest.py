@@ -13,6 +13,22 @@ from compile_reel import CUTS_CENTISECONDS, frame_boundaries
 
 ROOT = Path(__file__).resolve().parents[1]
 SHOT_IDS = [f"{number:02}" for number in range(1, 9)]
+DEFAULT_FIDELITY = "documentary"
+DEFAULT_STILL_DIMENSIONS = (1024, 1536)
+WORKFLOW_ROUTES = {"A": "multi_reference", "B": "multi_reference", "C": "start_frame"}
+H3_PLUGIN_MODEL = "minimax_h3"
+H3_PLUGIN_CAPABILITIES = {
+    "minimum_seconds": 4,
+    "maximum_seconds": 15,
+    "reference_limit": 9,
+    "resolutions": ["2K"],
+    "aspect_ratios": ["9:16"],
+    "whole_seconds": True,
+    "actual_start_frame": True,
+    "actual_end_frame": True,
+}
+FIDELITY_MODES = (DEFAULT_FIDELITY, "memory_reconstruction", "fictional_storytelling")
+EVIDENCE_CATEGORIES = {"photographically_verified", "operator_confirmed", "proposed_reconstruction", "unknown"}
 PRESETS = {
     "city": ["Opening landmark", "Local transport", "Everyday street or memory", "Local food",
              "Sunset landmark", "Local gathering", "Nightlife", "Quiet night closer"],
@@ -88,13 +104,33 @@ def png_size(path):
     return struct.unpack(">II", header[16:24])
 
 
-def crop_rect(shot):
+def centered_crop(width, height):
+    """Largest in-bounds integer 9:16 rectangle at native pixel scale."""
+    scale = min(width // 9, height // 16)
+    require(scale > 0, "Source PNG is too small for an exact 9:16 crop")
+    crop_width, crop_height = 9 * scale, 16 * scale
+    return [(width - crop_width) // 2, (height - crop_height) // 2, crop_width, crop_height]
+
+
+def crop_rect(shot, *, source=None):
+    dimensions = shot["still"].get("native_dimensions", DEFAULT_STILL_DIMENSIONS)
+    require(isinstance(dimensions, (list, tuple)) and len(dimensions) == 2
+            and all(type(value) is int and value > 0 for value in dimensions),
+            f"Shot {shot['id']} needs positive integer native still dimensions")
+    source_width, source_height = dimensions
+    if source is not None:
+        actual = png_size(source)
+        require(actual == (source_width, source_height),
+                f"Shot {shot['id']} still must be {source_width}x{source_height} as specified "
+                f"(PNG is {actual[0]}x{actual[1]})")
+
     rect = shot["render_input"]["crop"]
+    require(isinstance(rect, (list, tuple)) and len(rect) == 4 and all(type(value) is int for value in rect),
+            f"Shot {shot['id']} needs an integer crop")
     x, y, width, height = rect
-    require(all(type(value) is int for value in rect), f"Shot {shot['id']} needs an integer crop")
     require(
         x >= 0 and y >= 0 and width > 0 and height > 0 and width * 16 == height * 9
-        and x + width <= 1024 and y + height <= 1536,
+        and x + width <= source_width and y + height <= source_height,
         f"Invalid 9:16 crop rectangle in shot {shot['id']}",
     )
     return rect
@@ -131,6 +167,8 @@ def load_project(project):
     data = project_manifest(project, "project")
     require(data["schema_version"] == 2, "Unsupported project schema version")
     require(data["preset"] in PRESETS, "Unknown preset")
+    require(data.get("reference_fidelity_mode", DEFAULT_FIDELITY) in FIDELITY_MODES,
+            "Unknown reference fidelity mode")
     require(data["format"]["profile"] == "standard-12s", "Unsupported timeline profile")
     require(type(data["format"]["fps"]) is int and data["format"]["fps"] > 0, "Invalid project FPS")
     frame_boundaries(data["format"]["fps"])
@@ -149,6 +187,11 @@ def load_project(project):
         ids = shot["reference_ids"]
         require(isinstance(ids, list) and len(ids) == len(set(ids)) and set(ids) <= references.keys(),
                 f"Invalid reference mapping for shot {shot['id']}")
+        if "reference_evidence" in shot:
+            evidence = shot["reference_evidence"]
+            require(isinstance(evidence, dict) and evidence.keys() == EVIDENCE_CATEGORIES
+                    and all(isinstance(items, list) and all(map(filled, items)) for items in evidence.values()),
+                    f"Invalid reference evidence categories in shot {shot['id']}")
         crop_rect(shot)
     return data, shots, references
 
@@ -174,15 +217,16 @@ def validate_sources(project, data, shots, refs, workspace, *, crops=True):
     unique_assets(refs.values(), "source references")
     unique_assets([shot["still"] for shot in shots.values()], "approved stills")
     for key, shot in shots.items():
-        require(shot["reference_ids"] and any(refs[ref]["role"] == "source" for ref in shot["reference_ids"]),
-                f"Shot {key} has no authentic source reference")
+        if data.get("reference_fidelity_mode", DEFAULT_FIDELITY) != "fictional_storytelling":
+            require(any(refs[ref]["role"] == "source" for ref in shot["reference_ids"]),
+                    f"Shot {key} has no authentic source reference")
         bg = shot["background_actions"]
         require(isinstance(bg, list) and len(bg) == 2 and bg[0] != bg[1] and all(map(filled, bg)), f"Shot {key} needs two distinct background actions")
         for field in ("scene", "camera", "main_action", "ambient_motion", "lighting", "local_detail"):
             require(filled(shot[field]), f"Shot {key} is missing {field}")
         still = shot["still"]
         path = asset(project, still, project)
-        require(png_size(path) == (1024, 1536), f"Shot {key} still must be 1024x1536")
+        rect = crop_rect(shot, source=path)
         for field in ("visual_review", "character_review", "environment_review"):
             reviewed(still[field], f"shot {key} {field}")
         require(still["scope"] == fingerprint({"still": still["sha256"], "storyboard": storyboard["scope"]}),
@@ -190,7 +234,6 @@ def validate_sources(project, data, shots, refs, workspace, *, crops=True):
         if crops:
             crop = shot["render_input"]
             path = asset(project, crop, project)
-            rect = crop_rect(shot)
             require(png_size(path) == tuple(rect[2:]), f"Shot {key} crop has incorrect dimensions")
             require(crop["scope"] == fingerprint({"source": still["scope"], "crop": rect, "sha256": crop["sha256"]}),
                     f"Shot {key} crop approval scope changed")
@@ -205,9 +248,12 @@ def story_fields(shot):
 
 
 def storyboard_scope(data, shots, refs):
-    return fingerprint({"storyboard": data["storyboard"]["sha256"],
-                        "shots": [story_fields(shot) for shot in shots.values()],
-                        "references": refs, "locks": data["locks"]})
+    scope = {"storyboard": data["storyboard"]["sha256"],
+             "shots": [story_fields(shot) for shot in shots.values()],
+             "references": refs, "locks": data["locks"]}
+    if "reference_fidelity_mode" in data:
+        scope["reference_fidelity_mode"] = data["reference_fidelity_mode"]
+    return fingerprint(scope)
 
 
 def prompt_for(shots, route):
@@ -251,11 +297,55 @@ def route_config(request, data):
     return config
 
 
+def binding_scope(request):
+    return fingerprint({field: request[field] for field in (
+        "attempt_id", "configuration", "duration_seconds", "aspect_ratio", "audio",
+        "prompt", "references", "binding_evidence",
+    )})
+
+
+def quote_scope(request):
+    return fingerprint({
+        "binding": binding_scope(request),
+        "capabilities": request["capabilities"],
+        "quote_evidence": request["quote_evidence"],
+        "unit": request["cost"]["unit"],
+        "quote": request["cost"]["quote"],
+    })
+
+
+def validate_workflow_request(project, request, bindings, duration):
+    config = request["configuration"]
+    route = config.get("workflow_route")
+    require(WORKFLOW_ROUTES.get(route) == config["route"], "Workflow v3 route and render mode disagree")
+    require(route == "C" or config["provider"] == "Higgsfield", "Routes A and B require Higgsfield")
+    capabilities = request["capabilities"]
+    if route == "A":
+        require(config["model"] == H3_PLUGIN_MODEL, "Route A supports the MiniMax H3 plugin catalogue entry")
+        for field, value in H3_PLUGIN_CAPABILITIES.items():
+            require(capabilities.get(field) == value, f"MiniMax H3 plugin catalogue mismatch: {field}")
+        require(config["resolution"] == "2K", "MiniMax H3 plugin route requires 2K")
+        require(all(filled(row["provider_asset_id"]) for row in bindings.values()),
+                "Record every actual plugin reference media ID")
+    if capabilities.get("whole_seconds") is True:
+        require(duration == duration.to_integral_value(), "Provider duration must be in whole seconds")
+    ids = [row["provider_asset_id"] for row in bindings.values() if row["provider_asset_id"] is not None]
+    require(all(map(filled, ids)) and len(ids) == len(set(ids)), "Provider media IDs must be distinct when exposed")
+    reviewed(request["capability_review"], "current provider surface and model capabilities")
+    asset(project, request["binding_evidence"], project)
+    asset(project, request["quote_evidence"], project)
+    require(request["binding_scope"] == binding_scope(request), "Request binding review scope changed")
+    require(request["quote_scope"] == quote_scope(request), "Request quote scope changed")
+
+
 def validate_request(project, data, shots, request, workspace):
     require(request["schema_version"] == 2 and request["status"] == "ready", "Request must be schema 2 and ready")
     key = request["attempt_id"]
     require(filled(key) and re.fullmatch(r"[a-z0-9]+(?:-[a-z0-9]+)*", key), "Invalid attempt ID")
     config = route_config(request, data)
+    workflow_version = request.get("workflow_version")
+    require(workflow_version == 3 or (workflow_version is None and "workflow_route" not in config),
+            "Invalid rendering workflow version")
     route = config["route"]
     bindings = by_id(request["references"], "shot_id", "request references")
     if route == "multi_reference":
@@ -278,8 +368,12 @@ def validate_request(project, data, shots, request, workspace):
     require(duration >= minimum and (route != "multi_reference" or duration == minimum), "Incorrect render duration")
     require(type(capabilities["reference_limit"]) is int and capabilities["reference_limit"] >= len(bindings),
             "Provider reference limit is insufficient")
+    audio_strategy = config.get("audio_strategy", "provider_off")
+    silent = audio_strategy == "provider_off" and capabilities["silent"] is True
+    strip = (workflow_version == 3 and audio_strategy == "strip_locally"
+             and capabilities.get("native_audio") is True)
     require(config["resolution"] in capabilities["resolutions"] and "9:16" in capabilities["aspect_ratios"]
-            and request["aspect_ratio"] == "9:16" and request["audio"] == "off" and capabilities["silent"] is True,
+            and request["aspect_ratio"] == "9:16" and request["audio"] == "off" and (silent or strip),
             "Verify provider resolution, vertical aspect ratio and silent output")
     require(route != "start_frame" or capabilities["actual_start_frame"] is True, "Provider lacks actual start-frame support")
     prompt = asset(project, request["prompt"], project).read_text(encoding="utf-8")
@@ -289,6 +383,8 @@ def validate_request(project, data, shots, request, workspace):
     for key, row in bindings.items():
         crop = shots[key]["render_input"]
         require((row["path"], row["sha256"]) == (crop["path"], crop["sha256"]), f"Shot {key} maps to the wrong render input")
+        if workflow_version == 3:
+            require(row.get("crop_approval_scope") == crop["scope"], f"Shot {key} crop approval scope changed")
         require(row["attached_to_request"] is True and row["thumbnail_verified"] is True,
                 f"Shot {key} is missing verified request attachment")
         require(filled(row["actual_reference_label"]), f"Shot {key} requires the actual reference slot or chip")
@@ -303,14 +399,27 @@ def validate_request(project, data, shots, request, workspace):
         require(prompt.startswith(f"Shot {key}. ") and "@Image " not in prompt,
                 f"Start-frame motion prompt does not map to shot {key}")
     reviewed(request["binding_review"], "actual provider attachment and mapping")
+    if workflow_version == 3:
+        validate_workflow_request(project, request, bindings, duration)
     purpose = request["purpose"]
     require(purpose in ("pilot", "production"), "Choose pilot or production")
     if purpose == "production":
         qualification = read_json(project_file(project, request["qualification"], workspace))
         require(qualification["configuration"] == config, "Rendering route changed and needs a new pilot")
         require(qualification["result"] == "pass", "Missing passing route qualification or approved pilot")
-        asset(project, qualification["evidence"], workspace)
+        evidence = asset(project, qualification["evidence"], workspace)
         reviewed(qualification["review"], "route qualification")
+        if workflow_version == 3 and config["workflow_route"] == "A":
+            require(evidence.parent.parent == project / "renders" and evidence.name == "result.json",
+                    "Route A qualification requires a registered local pilot result")
+            pilot = read_json(evidence.parent / "request.json")
+            result = read_json(evidence)
+            require(pilot.get("workflow_version") == 3 and pilot["purpose"] == "pilot"
+                    and pilot["configuration"] == config and result["attempt_id"] == pilot["attempt_id"]
+                    and result["outcome"] == "approved",
+                    "Route A needs an approved pilot of this configuration")
+            asset(project, result["output"], evidence.parent)
+            asset(project, result["visual_evidence"], evidence.parent)
     cost = request["cost"]
     budget = data["budget"]
     require(filled(cost["unit"]) and cost["unit"] == budget["unit"], "Cost unit must match the budget")

@@ -1,0 +1,13 @@
+{
+  "workflow_version": 3,
+  "attempt_id": null,
+  "request_scope": null,
+  "state": null,
+  "provider_job_id": null,
+  "review": {
+    "status": "pending",
+    "by": null,
+    "date": null,
+    "note": null
+  }
+}

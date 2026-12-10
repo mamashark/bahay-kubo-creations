@@ -8,6 +8,12 @@
   "lighting": null,
   "local_detail": null,
   "reference_ids": [],
+  "reference_evidence": {
+    "photographically_verified": [],
+    "operator_confirmed": [],
+    "proposed_reconstruction": [],
+    "unknown": []
+  },
   "unverified_details": [],
   "camera": null,
   "main_action": null,

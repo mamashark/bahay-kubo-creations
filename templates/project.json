@@ -2,6 +2,7 @@
   "schema_version": 2,
   "project_id": null,
   "preset": null,
+  "reference_fidelity_mode": "documentary",
   "title": null,
   "status": "draft",
   "audience": null,

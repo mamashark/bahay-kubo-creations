@@ -1,5 +1,7 @@
 # Local implementation report
 
+This report records the original Studio v2 implementation. See [Development Status](../DEVELOPMENT-STATUS.md) for subsequent work, verified outcomes and current production gates.
+
 ## Repository layout
 
 ```text

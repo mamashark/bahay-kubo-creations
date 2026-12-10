@@ -1,6 +1,6 @@
 {
   "schema_version": 2,
-  "status": "awaiting_original_photos",
+  "status": "awaiting_reference_and_storyboard_approval",
   "evidence_register": "reference-manifest.md",
   "reference_root": "references",
   "scene_requirements": {
@@ -21,5 +21,371 @@
     "TINDERA-07": "Checkout from staff side, visible counter contents, Tindera and approved customers",
     "TINDERA-08": "Closing view of entrance and facade, closing hardware and lighting state, Tindera"
   },
-  "references": []
+  "references": [
+    {
+      "id": "BBQ-PLATE",
+      "role": "source",
+      "scene_ids": [
+        "TINDERA-05",
+        "SUKI-06"
+      ],
+      "review": {
+        "status": "pending",
+        "by": null,
+        "date": null,
+        "note": null
+      }
+    },
+    {
+      "id": "BBQ-GRILL",
+      "role": "source",
+      "scene_ids": [
+        "TINDERA-05",
+        "SUKI-06"
+      ],
+      "review": {
+        "status": "pending",
+        "by": null,
+        "date": null,
+        "note": null
+      }
+    },
+    {
+      "id": "CHECKOUT-DETAIL",
+      "role": "source",
+      "scene_ids": [
+        "TINDERA-07",
+        "SUKI-03",
+        "SUKI-04"
+      ],
+      "review": {
+        "status": "pending",
+        "by": null,
+        "date": null,
+        "note": null
+      }
+    },
+    {
+      "id": "CHECKOUT-PEOPLE",
+      "role": "source",
+      "scene_ids": [
+        "TINDERA-07",
+        "SUKI-04"
+      ],
+      "review": {
+        "status": "pending",
+        "by": null,
+        "date": null,
+        "note": null
+      }
+    },
+    {
+      "id": "EVENT-INDOOR",
+      "role": "source",
+      "scene_ids": [],
+      "review": {
+        "status": "pending",
+        "by": null,
+        "date": null,
+        "note": null
+      }
+    },
+    {
+      "id": "EVENT-OUTDOOR",
+      "role": "source",
+      "scene_ids": [],
+      "review": {
+        "status": "pending",
+        "by": null,
+        "date": null,
+        "note": null
+      }
+    },
+    {
+      "id": "HALO-CUPS",
+      "role": "source",
+      "scene_ids": [
+        "TINDERA-04",
+        "SUKI-05"
+      ],
+      "review": {
+        "status": "pending",
+        "by": null,
+        "date": null,
+        "note": null
+      }
+    },
+    {
+      "id": "LOMI-BOWL",
+      "role": "source",
+      "scene_ids": [
+        "SUKI-07"
+      ],
+      "review": {
+        "status": "pending",
+        "by": null,
+        "date": null,
+        "note": null
+      }
+    },
+    {
+      "id": "PACK-BOXES",
+      "role": "source",
+      "scene_ids": [
+        "TINDERA-03"
+      ],
+      "review": {
+        "status": "pending",
+        "by": null,
+        "date": null,
+        "note": null
+      }
+    },
+    {
+      "id": "PACK-BRAND",
+      "role": "source",
+      "scene_ids": [
+        "TINDERA-03"
+      ],
+      "review": {
+        "status": "pending",
+        "by": null,
+        "date": null,
+        "note": null
+      }
+    },
+    {
+      "id": "DELIVERY-PALLET",
+      "role": "source",
+      "scene_ids": [
+        "TINDERA-02"
+      ],
+      "review": {
+        "status": "pending",
+        "by": null,
+        "date": null,
+        "note": null
+      }
+    },
+    {
+      "id": "PEOPLE-PROMO",
+      "role": "source",
+      "scene_ids": [],
+      "review": {
+        "status": "pending",
+        "by": null,
+        "date": null,
+        "note": null
+      }
+    },
+    {
+      "id": "PEOPLE-MUSIC",
+      "role": "source",
+      "scene_ids": [],
+      "review": {
+        "status": "pending",
+        "by": null,
+        "date": null,
+        "note": null
+      }
+    },
+    {
+      "id": "EVENT-TABLE",
+      "role": "source",
+      "scene_ids": [
+        "SUKI-07"
+      ],
+      "review": {
+        "status": "pending",
+        "by": null,
+        "date": null,
+        "note": null
+      }
+    },
+    {
+      "id": "SHELF-CHECKOUT",
+      "role": "source",
+      "scene_ids": [
+        "TINDERA-07",
+        "SUKI-04"
+      ],
+      "review": {
+        "status": "pending",
+        "by": null,
+        "date": null,
+        "note": null
+      }
+    },
+    {
+      "id": "SHELF-COOLERS",
+      "role": "source",
+      "scene_ids": [
+        "SUKI-02",
+        "SUKI-03"
+      ],
+      "review": {
+        "status": "pending",
+        "by": null,
+        "date": null,
+        "note": null
+      }
+    },
+    {
+      "id": "EXTERIOR-DAY",
+      "role": "source",
+      "scene_ids": [
+        "TINDERA-01",
+        "TINDERA-08",
+        "SUKI-01",
+        "SUKI-05"
+      ],
+      "review": {
+        "status": "pending",
+        "by": null,
+        "date": null,
+        "note": null
+      }
+    },
+    {
+      "id": "INTERIOR-PEOPLE",
+      "role": "source",
+      "scene_ids": [
+        "TINDERA-07"
+      ],
+      "review": {
+        "status": "pending",
+        "by": null,
+        "date": null,
+        "note": null
+      }
+    },
+    {
+      "id": "SUMMER-PREP",
+      "role": "source",
+      "scene_ids": [
+        "TINDERA-04",
+        "SUKI-05"
+      ],
+      "review": {
+        "status": "pending",
+        "by": null,
+        "date": null,
+        "note": null
+      }
+    },
+    {
+      "id": "TAHO-CART",
+      "role": "source",
+      "scene_ids": [
+        "TINDERA-06"
+      ],
+      "review": {
+        "status": "pending",
+        "by": null,
+        "date": null,
+        "note": null
+      }
+    },
+    {
+      "id": "TAHO-CUP",
+      "role": "source",
+      "scene_ids": [
+        "TINDERA-06",
+        "SUKI-08"
+      ],
+      "review": {
+        "status": "pending",
+        "by": null,
+        "date": null,
+        "note": null
+      }
+    },
+    {
+      "id": "EXTERIOR-SNOW",
+      "role": "source",
+      "scene_ids": [
+        "TINDERA-08",
+        "SUKI-08"
+      ],
+      "review": {
+        "status": "pending",
+        "by": null,
+        "date": null,
+        "note": null
+      }
+    }
+  ],
+  "private_inventory": "shared-references.local.json",
+  "inventory_counts": {
+    "files": 23,
+    "unique": 22,
+    "exact_aliases": 1
+  },
+  "scene_mapping": {
+    "SUKI-01": [
+      "EXTERIOR-DAY"
+    ],
+    "SUKI-02": [
+      "SHELF-COOLERS"
+    ],
+    "SUKI-03": [
+      "CHECKOUT-DETAIL",
+      "SHELF-COOLERS"
+    ],
+    "SUKI-04": [
+      "CHECKOUT-DETAIL",
+      "CHECKOUT-PEOPLE",
+      "SHELF-CHECKOUT"
+    ],
+    "SUKI-05": [
+      "EXTERIOR-DAY",
+      "HALO-CUPS",
+      "SUMMER-PREP"
+    ],
+    "SUKI-06": [
+      "BBQ-PLATE",
+      "BBQ-GRILL"
+    ],
+    "SUKI-07": [
+      "LOMI-BOWL",
+      "EVENT-TABLE"
+    ],
+    "SUKI-08": [
+      "EXTERIOR-SNOW",
+      "TAHO-CUP"
+    ],
+    "TINDERA-01": [
+      "EXTERIOR-DAY"
+    ],
+    "TINDERA-02": [
+      "DELIVERY-PALLET"
+    ],
+    "TINDERA-03": [
+      "PACK-BOXES",
+      "PACK-BRAND"
+    ],
+    "TINDERA-04": [
+      "SUMMER-PREP",
+      "HALO-CUPS"
+    ],
+    "TINDERA-05": [
+      "BBQ-GRILL",
+      "BBQ-PLATE"
+    ],
+    "TINDERA-06": [
+      "TAHO-CART",
+      "TAHO-CUP"
+    ],
+    "TINDERA-07": [
+      "SHELF-CHECKOUT",
+      "CHECKOUT-PEOPLE",
+      "CHECKOUT-DETAIL",
+      "INTERIOR-PEOPLE"
+    ],
+    "TINDERA-08": [
+      "EXTERIOR-DAY",
+      "EXTERIOR-SNOW"
+    ]
+  },
+  "reference_fidelity_mode": "memory_reconstruction"
 }

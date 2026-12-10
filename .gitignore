@@ -1,7 +1,18 @@
 .DS_Store
+._*
+.AppleDouble/
+__MACOSX/
 .env
 .env.*
 !.env.example
+.envrc
+.netrc
+.npmrc
+*.tmp
+*.temp
+*.swp
+.pytest_cache/
+.venv/
 cities/*/references/*
 !cities/*/references/.gitkeep
 cities/*/stills/*
@@ -12,8 +23,8 @@ scripts/__pycache__/
 
 # Private studio material. Keep manifests containing private details as *.local.json.
 __pycache__/
-*.local.json
-*.local.md
+*.local.*
+likeness-references/
 *.pem
 *.key
 *.p12
@@ -23,6 +34,7 @@ secrets/
 private/
 customer-data/
 city-reel-playbook.pdf
+*.zip
 **/references/**
 **/stills/**
 **/render-inputs/**
@@ -40,3 +52,6 @@ city-reel-playbook.pdf
 *.mov
 *.mkv
 *.webm
+
+# Local scaffold superseded by pov/merkado-ph/episodes/01-the-suki.
+/projects/suki/

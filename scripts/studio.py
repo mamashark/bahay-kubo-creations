@@ -16,9 +16,13 @@ from tempfile import TemporaryDirectory
 
 from compile_reel import CUTS_CENTISECONDS, FFMPEG, compile_reel, frame_boundaries
 from studio_manifest import (
-    PRESETS, ROOT, SHOT_IDS, amount, asset, crop_rect, digest, fingerprint,
+    DEFAULT_FIDELITY, FIDELITY_MODES, PRESETS, ROOT, SHOT_IDS, WORKFLOW_ROUTES, amount, asset, binding_scope,
+    centered_crop, crop_rect, digest, fingerprint, png_size, quote_scope,
     load_project, project_file, prompt_for, read_json, request_scope, require, reviewed,
     storyboard_scope, validate_request, validate_sources,
+)
+from studio_workflow import (
+    prepare_handoff, submission_path, submission_record, valid_attempt_id, validate_workflow_result,
 )
 
 TEMPLATES = ROOT / "templates"
@@ -32,11 +36,11 @@ def save_json(path, data):
         os.link(draft, path)
 
 
-def new_project(destination, title, preset):
+def new_project(destination, title, preset, fidelity=DEFAULT_FIDELITY):
     require(re.fullmatch(r"[a-z0-9]+(?:-[a-z0-9]+)*", destination.name), "Use a lowercase hyphenated project slug")
     destination.mkdir(parents=True, exist_ok=False)
     data = read_json(TEMPLATES / "project.json")
-    data.update(project_id=destination.name, title=title, preset=preset)
+    data.update(project_id=destination.name, title=title, preset=preset, reference_fidelity_mode=fidelity)
     base = read_json(TEMPLATES / "shot-template.json")
     for i, key in enumerate(SHOT_IDS):
         shot = deepcopy(base)
@@ -76,7 +80,7 @@ def prepare_crop(project, shot):
             "Use a new PNG inside render-inputs for the crop")
     require(not target.exists(), f"Crop already exists: {target.name}")
     target.parent.mkdir(parents=True, exist_ok=True)
-    x, y, width, height = crop_rect(shot)
+    x, y, width, height = crop_rect(shot, source=source)
     with TemporaryDirectory(prefix=".crop-", dir=target.parent) as temp:
         candidate = Path(temp) / "crop.png"
         subprocess.run([*FFMPEG, "-i", str(source), "-vf", f"crop={width}:{height}:{x}:{y}:exact=1",
@@ -130,6 +134,12 @@ def ledger_totals(home, unit):
 
 
 def validate_reservation(project, data, request, home):
+    for path in home.glob("*/request.json"):
+        previous = read_json(path)
+        if previous.get("workflow_version") == 3:
+            receipt = submission_record(path.parent)
+            require(receipt and receipt["state"] != "ambiguous",
+                    f"Reconcile submission for {previous['attempt_id']} before reserving another attempt")
     actual, reserved = ledger_totals(home, data["budget"]["unit"])
     cap = amount(request["cost"]["approved_limit"], "approved cost")
     require(actual + reserved + cap <= amount(data["budget"]["ceiling"], "budget ceiling"),
@@ -148,6 +158,13 @@ def register(project, data, request):
             prompt = asset(project, request["prompt"], project)
             shutil.copyfile(prompt, draft / "prompt.txt")
             require(digest(draft / "prompt.txt") == request["prompt"]["sha256"], "Prompt changed during registration")
+            if request.get("workflow_version") == 3:
+                for field in ("binding_evidence", "quote_evidence"):
+                    evidence = request[field]
+                    source = asset(project, evidence, project)
+                    copy = draft / (field.replace("_", "-") + ".evidence")
+                    shutil.copyfile(source, copy)
+                    require(digest(copy) == evidence["sha256"], f"{field} changed during registration")
             save_json(draft / "request.json", request)
             draft.rename(attempt)
     print("Saved a local request snapshot and cost reservation. Manual submission remains subject to your authorization.")
@@ -164,8 +181,11 @@ def record_result(project, key, result):
         if result["actual_cost"] is not None:
             actual = amount(result["actual_cost"], "actual cost")
             require(result["outcome"] != "cancelled" or actual == 0, "Cancelled reservations can close only at verified zero charge")
+        output = None
         if result["outcome"] == "approved" or result["output"]["path"] is not None:
-            asset(project, result["output"], attempt)
+            output = asset(project, result["output"], attempt)
+        if request.get("workflow_version") == 3:
+            validate_workflow_result(project, attempt, request, result, output)
         save_json(attempt / "result.json", result)
     print("Saved local attempt result.")
 
@@ -184,6 +204,37 @@ def settle_attempt(project, key, settlement):
         reviewed(settlement["review"], "actual charge")
         save_json(attempt / "settlement.json", settlement)
     print("Saved the verified charge and released the reservation.")
+
+
+def record_submission(project, key, event):
+    require(valid_attempt_id(key), "Invalid attempt ID")
+    with ledger(project) as home:
+        attempt = project_file(project, f"renders/{key}", project)
+        request = read_json(attempt / "request.json")
+        save_json(submission_path(home, attempt, request, event), event)
+    print("Saved local submission evidence.")
+
+
+def show_history(home):
+    print("Attempt | Route | Submission | Job ID | Outcome | Quote | Actual | Reserved | Unit")
+    for path in sorted(home.glob("*/request.json")):
+        request = read_json(path)
+        receipt = submission_record(path.parent)
+        result_path = path.with_name("result.json")
+        settlement_path = path.with_name("settlement.json")
+        result = read_json(result_path) if result_path.is_file() else {}
+        settlement = read_json(settlement_path) if settlement_path.is_file() else result
+        cost = request["cost"]
+        actual = settlement.get("actual_cost")
+        status = "unrecorded" if request.get("workflow_version") == 3 else "legacy"
+        job = receipt["provider_job_id"] if receipt else None
+        row = (
+            request["attempt_id"], request["configuration"].get("workflow_route", "v2"),
+            receipt["state"] if receipt else status, job or "-",
+            result.get("outcome", "-"), cost["quote"], actual if actual is not None else "unknown",
+            cost["approved_limit"] if actual is None else 0, cost["unit"],
+        )
+        print(" | ".join(map(str, row)))
 
 
 def compile_approved(project, data, shots, output, size):
@@ -212,22 +263,30 @@ def main():
     new.add_argument("project")
     new.add_argument("--preset", choices=PRESETS, required=True)
     new.add_argument("--title", required=True)
+    new.add_argument("--fidelity", choices=FIDELITY_MODES, default=DEFAULT_FIDELITY)
     hash_args = commands.add_parser("hash", help="Hash a local workspace file")
     hash_args.add_argument("file")
-    for name in ("status", "scopes", "crop", "prompts", "request-scope", "validate", "register",
-                 "result", "settle", "costs", "compile"):
+    crop_plan = commands.add_parser("crop-plan", help="Calculate a centered 9:16 crop for a local PNG")
+    crop_plan.add_argument("file")
+    for name in ("status", "scopes", "crop", "prompts", "request-scope", "binding-scope", "quote-scope",
+                 "prepare-v3", "validate", "register", "submission", "result", "settle", "history", "costs", "compile"):
         sub = commands.add_parser(name)
         sub.add_argument("project")
-        if name in ("request-scope", "register", "result", "settle"):
+        if name in ("request-scope", "binding-scope", "quote-scope", "register", "submission", "result", "settle"):
             sub.add_argument("manifest")
         if name == "validate":
             sub.add_argument("--request")
-        if name in ("result", "settle"):
+        if name in ("submission", "result", "settle"):
             sub.add_argument("attempt_id")
         if name == "crop":
             sub.add_argument("shot", choices=SHOT_IDS)
-        if name == "prompts":
+        if name in ("prompts", "prepare-v3"):
             sub.add_argument("--untagged", action="store_true")
+        if name == "prepare-v3":
+            sub.add_argument("package_id")
+            sub.add_argument("--route", choices=WORKFLOW_ROUTES, required=True)
+            sub.add_argument("--shot", choices=SHOT_IDS)
+            sub.add_argument("--prompt", help="Project-relative motion prompt")
         if name == "compile":
             sub.add_argument("--output", required=True, help="Path relative to the project")
             sub.add_argument("--size", default="1080x1920")
@@ -237,32 +296,44 @@ def main():
         if action == "hash":
             print(digest(project_file(ROOT, args.file, ROOT)))
             return
+        if action == "crop-plan":
+            dimensions = png_size(project_file(ROOT, args.file, ROOT))
+            print(json.dumps({"native_dimensions": dimensions, "crop": centered_crop(*dimensions)}))
+            return
         project = project_file(ROOT, args.project, ROOT)
         require(project != ROOT, "Choose a project directory inside the workspace")
         if action == "new":
-            new_project(project, args.title, args.preset)
+            new_project(project, args.title, args.preset, args.fidelity)
             print(f"Created draft at {project.relative_to(ROOT)}.")
             return
         data, shots, refs = load_project(project)
         if action == "scopes":
             show_scopes(data, shots, refs)
             return
-        if action == "request-scope":
-            print(request_scope(read_json(project_file(project, args.manifest, project))))
+        scopes = {"request-scope": request_scope, "binding-scope": binding_scope, "quote-scope": quote_scope}
+        if action in scopes:
+            print(scopes[action](read_json(project_file(project, args.manifest, project))))
+            return
+        if action == "history":
+            show_history(project_file(project, "renders", project))
             return
         if action == "costs":
             actual, reserved = ledger_totals(project / "renders", data["budget"]["unit"])
             print(f"Actual {actual} | Reserved or unknown {reserved} | Ceiling {data['budget']['ceiling']} | Unit {data['budget']['unit']}")
             return
-        if action in ("result", "settle"):
-            update = record_result if action == "result" else settle_attempt
-            update(project, args.attempt_id, read_json(project_file(project, args.manifest, project)))
+        updates = {"submission": record_submission, "result": record_result, "settle": settle_attempt}
+        if action in updates:
+            updates[action](project, args.attempt_id, read_json(project_file(project, args.manifest, project)))
             return
         validate_sources(project, data, shots, refs, ROOT, crops=action != "crop")
         if action == "crop":
             prepare_crop(project, shots[args.shot])
         elif action == "prompts":
             write_prompts(project, shots, args.untagged)
+        elif action == "prepare-v3":
+            directory = prepare_handoff(project, data, shots, args.package_id, args.route, args.shot,
+                                        args.prompt, args.untagged, TEMPLATES / "render-request.json")
+            print(f"Prepared local handoff in {directory}. Upload, binding, quote and submission are separate gates.")
         elif action == "compile":
             compile_approved(project, data, shots, project_file(project, args.output, project), args.size)
             print(f"Saved silent master {args.output}. Inspect the actual cuts and motion.")

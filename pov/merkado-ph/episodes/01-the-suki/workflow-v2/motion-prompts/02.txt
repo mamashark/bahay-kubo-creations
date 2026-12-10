@@ -1,0 +1,5 @@
+Shot 02. Vertical 9:16, silent, one continuous shot. Begin from the attached actual starting frame.
+
+The attached starting frame is the visual authority. Keep the visible character identity and geometry, clothing, textures, colours, architecture, signage, product and food presentation, shadows, lighting and framing. Animate only the visible elements in real time, with natural weight and steady object contact. Let the background movements happen independently. Keep focal length fixed. Keep the existing details intact through movement. No redesign, added objects, zoom, fades, morphs, titles, overlays, speech or music.
+
+Begin the gesture immediately and complete it within the opening 23 frames at 24 fps (about 0.96 seconds). Eye-height POV with a few centimetres of forward travel and a small natural weight shift. Take one short browsing step along the near chest freezer. The bag-carrying shopper angles her head toward the shelves. The pale-shirt shopper at the coolers settles onto one leg. The existing light reflection slides slightly on the freezer lid.

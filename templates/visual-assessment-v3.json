@@ -1,0 +1,17 @@
+{
+  "output_sha256": null,
+  "review_fps": null,
+  "observed_boundaries": [],
+  "shots": [
+    {
+      "shot_id": null,
+      "source_sha256": null,
+      "review": {
+        "status": "pending",
+        "by": null,
+        "date": null,
+        "note": null
+      }
+    }
+  ]
+}

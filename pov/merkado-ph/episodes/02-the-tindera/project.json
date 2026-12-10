@@ -72,6 +72,16 @@
         "date": null,
         "note": null
       }
+    },
+    "visual_assets": {
+      "path": "../../visual-assets.md",
+      "sha256": null,
+      "review": {
+        "status": "pending",
+        "by": null,
+        "date": null,
+        "note": null
+      }
     }
   },
   "shots": [
@@ -636,5 +646,6 @@
       "evidence_scene": "TINDERA-08"
     }
   ],
-  "shared_reference_register": "../../shared-references.json"
+  "shared_reference_register": "../../shared-references.json",
+  "reference_fidelity_mode": "memory_reconstruction"
 }

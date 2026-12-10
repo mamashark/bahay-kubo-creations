@@ -3,7 +3,7 @@
   "project_id": "01-the-suki",
   "preset": "pov",
   "title": "POV: You're a Suki at Merkado PH.",
-  "status": "awaiting_original_references",
+  "status": "awaiting_reference_and_storyboard_approval",
   "audience": null,
   "platform": null,
   "format": {
@@ -22,7 +22,7 @@
     "note": null
   },
   "storyboard": {
-    "path": "storyboard.md",
+    "path": "storyboard-v3.md",
     "sha256": null,
     "review": {
       "status": "pending",
@@ -65,6 +65,16 @@
     },
     "brand": {
       "path": "../../brand.md",
+      "sha256": null,
+      "review": {
+        "status": "pending",
+        "by": null,
+        "date": null,
+        "note": null
+      }
+    },
+    "visual_assets": {
+      "path": "../../visual-assets.md",
       "sha256": null,
       "review": {
         "status": "pending",
@@ -636,5 +646,6 @@
       "evidence_scene": "SUKI-08"
     }
   ],
-  "shared_reference_register": "../../shared-references.json"
+  "shared_reference_register": "../../shared-references.json",
+  "reference_fidelity_mode": "memory_reconstruction"
 }

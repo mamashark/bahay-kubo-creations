@@ -16,10 +16,16 @@ def main():
     parser.add_argument("output_directory", type=Path, help="New directory for PNG samples.")
     parser.add_argument("--fps", type=int, default=DEFAULT_FPS, help="Review grid frame rate.")
     parser.add_argument("--shot", type=int, choices=range(1, 9), help="Review one individual clip from its start.")
+    parser.add_argument("--cuts", type=int, nargs=9, metavar="FRAME",
+                        help="Nine observed boundaries at --fps, with the last frame exclusive.")
     args = parser.parse_args()
     output = args.output_directory
     try:
-        boundaries = frame_boundaries(args.fps)
+        planned = frame_boundaries(args.fps)
+        boundaries = args.cuts if args.cuts is not None else planned
+        if args.cuts is not None and (args.shot is not None or boundaries[0] < 0
+                                      or any(a >= b for a, b in zip(boundaries, boundaries[1:]))):
+            raise ValueError("Observed cuts require nine increasing, non-negative boundaries and no --shot")
         slots = list(enumerate(zip(boundaries, boundaries[1:]), 1))
         if args.shot is not None:
             number, (start, end) = slots[args.shot - 1]

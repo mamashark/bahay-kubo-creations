@@ -30,7 +30,7 @@ def probe(path):
         [
             "ffprobe", "-v", "error", "-count_frames",
             "-show_entries",
-            "stream=codec_type,width,height,avg_frame_rate,nb_read_frames,time_base,duration_ts",
+            "stream=codec_type,width,height,pix_fmt,avg_frame_rate,nb_read_frames,time_base,duration_ts",
             "-of", "json", str(path),
         ],
         check=True,
