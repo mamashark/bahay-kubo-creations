@@ -2,6 +2,8 @@
 
 ## Unreleased · Studio v3 checkpoint
 
+- Established shared task ownership, directional handovers and a five-item production queue. Preserved the Suki handover history and recorded local verification of the recovered original alongside the silent master.
+
 - Preserved the original City Reel production method, fixed cut grid, PS2 style lock, finishing presets and Davao source material. The Davao case study records the successful actual-reference attachment method and the two earlier media-library-only attempts.
 - Extended Studio v2 with Documentary, Memory Reconstruction and Fictional Storytelling. Added shared Merkado scene references, evidence classifications and episode-specific review.
 - Versioned The Suki storyboard and still prompts. Added a master motion prompt and eight fallback prompts. Recorded the visually successful MiniMax H3 output and verified the corrected silent master.

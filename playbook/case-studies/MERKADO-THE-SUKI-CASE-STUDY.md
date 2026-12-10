@@ -4,7 +4,7 @@
 
 ## Evidence
 
-| Property | Original render, operator-reported | Silent master, verified locally |
+| Property | Original render, verified locally | Silent master, verified locally |
 |---|---|---|
 | Resolution | 1440 × 2560 | 1440 × 2560 |
 | Frame rate | 24 fps | 24 fps |
@@ -13,7 +13,7 @@
 | Stream content | Video and unwanted audio | One video stream |
 | Boundaries, exclusive end | 0, 32, 56, 97, 154, 193, 225, 269, 294 | 0, 32, 55, 91, 138, 171, 204, 248, 288 |
 
-The local silent master passed FFprobe verification. At an FFmpeg scene-score threshold of 0.30, all seven interior cuts were detected at the target frames. The original boundary measurements came from the operator. The original was unavailable in the workspace for a local checksum or frame-by-frame comparison. The exact provider surface, job ID, binding record, cost and external per-frame retiming method are unrecorded. This case documents the visual result and local master verification. Workflow v3 route qualification still requires matching request and pilot evidence. [Workflow v3](../WORKFLOW-v3.md)
+The local silent master passed FFprobe verification. At an FFmpeg scene-score threshold of 0.30, all seven interior cuts were detected at the target frames. The recovered original passed FFprobe verification. Both SHA-256 values matched the operator’s records, and the same scene threshold reproduced the seven original cut positions. The exact provider surface, job ID, binding record, cost and external per-frame retiming method are unrecorded. This case documents the visual result and local master verification. Workflow v3 route qualification still requires matching request and pilot evidence. [Workflow v3](../WORKFLOW-v3.md)
 
 ## Timing and review
 
@@ -30,4 +30,4 @@ The speeds below are the effective source-length divided by target-length ratios
 | 07 · Chicken Lomi | [225, 269) | [204, 248) | 100.00% | |
 | 08 · Taho | [269, 294) | [248, 288) | 62.50% | Slower gesture and upward tilt |
 
-Check hand contact and pace in shots 04 and 05, and watch shot 08 for visible holds in the final gesture. Review playback and motion before publication. Keep the raw candidate beside its private request records when available, and archive the corrected silent master separately. The reusable conform command splits on the reviewed source boundaries, fits each detected scene to its own storyboard slot and verifies the new output before publication. [Master playbook](../PLAYBOOK-v2.md#8-assembly-and-finishing)
+Check hand contact and pace in shots 04 and 05, and watch shot 08 for visible holds in the final gesture. Review playback and motion before publication. Both assets are archived separately in the private episode exports folder. The reusable conform command splits on the reviewed source boundaries, fits each detected scene to its own storyboard slot and verifies the new output before publication. [Master playbook](../PLAYBOOK-v2.md#8-assembly-and-finishing)

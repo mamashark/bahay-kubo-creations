@@ -2,6 +2,8 @@
 
 **Memories, rendered differently.**
 
+Work and Codex share this local repository as their single source of truth. Before each task, read the [collaboration protocol](COLLABORATION.md), current [development status](DEVELOPMENT-STATUS.md), [production queue](handover/PRODUCTION-QUEUE.md) and relevant handovers. Claim the task and files before editing. After significant work, update your outgoing handover and the shared status as described in the protocol.
+
 Use the [master production playbook](playbook/PLAYBOOK-v2.md), [quickstart](QUICKSTART.md) and [QA checklist](templates/approval-checklist.md) for all new city reels, character POVs and nostalgic stories. Resume from [development status](DEVELOPMENT-STATUS.md). Keep historical Davao and POV files and earlier prompts intact. Use the [PS2 style lock](style/ps2-style-lock.md) for original stills. New animation prompts describe movement and preserve the exact approved source appearance.
 
 - Select the [Reference Fidelity Mode](playbook/REFERENCE-FIDELITY.md) in the brief. Label photographic evidence, operator confirmations, proposed reconstruction and material unknowns. Research real locations and cultural details. Record the original references, rights, visible evidence and uncertainties. For Davao use the operator's personal references and include USeP. For Merkado use Memory Reconstruction and shared geometry. Preserve documented shop details and propose plausible actions and bounded camera angles. Confirm material unknowns and permissions with the operator.
