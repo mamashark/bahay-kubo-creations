@@ -1,0 +1,22 @@
+---
+name: bkc-visual-production
+description: Plan or review Bahay Kubo Creations visual assets, still-image prompts, anchor stills, native crops, and approved render inputs. Use after creative planning or to diagnose visual continuity and crop approval.
+---
+
+# BKC Visual Production
+
+Work leads reference analysis and visual review. Codex verifies source integrity, crop geometry, hashes and scopes. The operator approves the anchor, each still and its exact render input.
+
+## Inputs and references
+
+Use the current storyboard, approved fidelity mode, source photographs and permissions, character and environment locks, style board, intended aspect ratio and any existing approved stills. Follow the [master playbook](../../../playbook/PLAYBOOK-v2.md#4-visual-creation-stills-only), [still prompt template](../../../templates/still-prompt.md) and [approval checklist](../../../templates/approval-checklist.md). Resolve links in the BKC checkout. If private evidence is unavailable, state what could be inspected and leave the affected review pending. Route creative gaps to [bkc-storyboard](../bkc-storyboard/SKILL.md).
+
+## Procedure
+
+1. Review approved photos for visible architecture, layout, signage, products and light. Track which evidence supports each detail and which details are proposed or unknown. Keep factual photos, artistic anchors and continuity stills distinct. Reuse versioned [character](../../../templates/character.md), [environment](../../../templates/environment.md) and [style board](../../../templates/style-board.md) assets where their approved scope applies. Lock identity, clothing and props across views, plus shared geometry and product placement across scenes. Hold dependent work when a required source is missing, its permitted use is unclear, or a lock changed without review.
+2. Prepare consistent, self-contained shot prompts from the reviewed board and locks. Specify the actual visible details, reference roles, target dimensions and composition inside the intended crop. For the studio's PS2-era profile, apply the [style lock](../../../style/ps2-style-lock.md) and inspect angular silhouettes, low-resolution textures, flat baked light and palette at native scale. Use the approved project style where another profile applies. Keep prompt drafts provisional while approvals are pending.
+3. Prepare the shot list, naming and review order together. Obtain the applicable authorization for any generation or upload. Review still 01 at G3 before producing the remaining stills, and use it as the continuity anchor only after approval. Review each subsequent still individually for style, wardrobe, identity, environment, products and framing. Preserve original bytes and store revisions as new files. When a still fails, isolate its revision and review any dependent approvals affected by the change.
+4. When exact 9:16 is required, use `studio.py crop-plan` on the real PNG and inspect the proposed rectangle by eye. Use the full rectangle for an already exact 9:16 source and a reviewed native-pixel rectangle for other sizes. Follow [Quickstart](../../../QUICKSTART.md#prepare-exact-crops-and-motion-drafts) for scoped `crop`, `hash`, `scopes` and `validate` use. Write derivatives to new paths and inspect the actual crop before its separate G4 approval. For another approved aspect ratio, document and check the manual crop against that delivery profile. A hash, scope or geometry mismatch holds the affected input until corrected and reviewed.
+5. Preserve the case-study lessons. [Davao](../../../playbook/case-studies/DAVAO-CASE-STUDY.md#confirmed-by-operator) shows that library uploads alone leave the request unbound. Hand over the exact ordered approved inputs for the next owner to verify in the request. [The Suki](../../../DEVELOPMENT-STATUS.md#implemented-and-exercised) shows why crop bounds follow measured native dimensions and why hand and prop contact need visual checks at the edges.
+
+Return the current prompt set, candidate or approved asset list, exact crop dimensions, verified hashes and scope-specific review status. Use [bkc-handover](../bkc-handover/SKILL.md) to pass only approved render inputs to the authorized [Workflow v3](../../../playbook/WORKFLOW-v3.md#prepare-a-private-handoff) owner. Keep private media and manifests local. Still and crop approvals grant no authorization for provider uploads, spend, retries or publication.

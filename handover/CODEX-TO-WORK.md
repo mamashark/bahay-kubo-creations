@@ -23,3 +23,9 @@ Work owns The Suki editorial review. The operator owns rights and release decisi
 Codex added the repository entry point and handover procedure. Both were discovered at repository scope and explicitly loaded by the local Codex app server against a loopback stub. All 21 Studio tests passed. Read-only status checks returned `Brief needs audience` for both The Suki and The Tindera. The operator still owns the missing audience decisions and production approvals.
 
 The operator owns review of Phase 1 and the decision to start the storyboard and visual production skills. Work can use the existing repository procedures with authorized access. Native Work access and invocation are pending a separate pilot from the same canonical skill files. [Development status](../DEVELOPMENT-STATUS.md#reusable-studio-skills--phase-1)
+
+## 2026-12-10 · Reusable Studio Skills Phase 2
+
+Codex published Phase 1 as `89335a3` and verified GitHub `main` before creating the storyboard and visual production skills. Both new skills were discovered and explicitly loaded by the local Codex app server against a loopback stub. Scenario checks exercised missing evidence, proposed staging, alternate timing, crop geometry and missing approvals. All 21 Studio tests passed.
+
+Both Merkado audience definitions remain pending explicit operator approval. Work can use the existing production procedures with authorized repository access. Native Work invocation remains pending a separate pilot. The operator owns Phase 2 review and approval to commit or push this checkpoint. [Development status](../DEVELOPMENT-STATUS.md#reusable-studio-skills--phase-2)

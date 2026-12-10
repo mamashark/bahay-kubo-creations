@@ -31,12 +31,20 @@ The local Codex app server discovered both skills at repository scope. An explic
 
 Keep the repository skill files canonical. For a future Work pilot, package the exact reviewed skill files from a pinned repository revision as a skills-only portable plugin. Verify Work workspace eligibility, discovery and access to the authorized repository context separately. Where Work cannot reach the checkout, use approved excerpts or hand the local check to Codex. No Work package has been built or installed. [OpenAI plugin packaging](https://developers.openai.com/plugins/build/plugins)
 
-The next proposed increment is storyboard and visual production. The operator owns the decision to begin it. [Production queue](handover/PRODUCTION-QUEUE.md)
+Phase 1 was published as `89335a3`. Local `main` and GitHub `main` were verified at that commit before Phase 2 edits began.
+
+## Reusable Studio Skills · Phase 2
+
+[bkc-storyboard](.agents/skills/bkc-storyboard/SKILL.md) covers briefs, fidelity modes, evidence, continuity planning, timed boards and self-contained shot prompts. [bkc-visual-production](.agents/skills/bkc-visual-production/SKILL.md) covers approved references, reusable visual locks, anchor and per-still review, native crops, and exact approved render inputs. The skills reuse the playbook, templates and CLI. Alternate formats use operator-approved manual checks alongside the current standard-profile tooling.
+
+Codex discovered both skills at repository scope and loaded each skill explicitly against a loopback stub. Local scenario checks covered a Documentary city reel without authentic evidence, a mixed-view Memory Reconstruction POV with proposed staging, a three-shot alternate timeline, and crop geometry and approval failures. The Suki shot 06 crop proposal matched the recorded dimensions and rectangle. All 21 Studio tests passed. Hosted model behavior, Work installation and Work invocation remain untested. The repository files remain the canonical source for any future Work package.
+
+Phase 2 is ready for operator review as a local checkpoint. Its commit and publication approval are pending. The next proposed skills are Higgsfield and QA. [Production queue](handover/PRODUCTION-QUEUE.md)
 
 ## Resume production
 
 1. Reopen this repository and restore the private backup if needed. Keep the originals in the Merkado reference library and the ignored shared register, per-episode manifest overrides, stills, prepared crops, renders and exports in their established paths. The public Suki project manifest is a draft snapshot; the local override points at the v4 board. The local Tindera override points at its v2 draft.
-2. Check each local project. Phase 1 read-only checks returned `Brief needs audience` for both The Suki and The Tindera. Fill the local brief and budget where needed, then resolve the G1/G2 evidence and storyboard reviews. Record approvals only after human review of the current scope.
+2. Check each local project. Phase 2 read-only checks again returned `Brief needs audience` for both The Suki and The Tindera. Record the audience in each local brief only after the operator explicitly approves its definition. Complete remaining brief and budget inputs, then resolve the G1/G2 evidence and storyboard reviews. Record approvals only after human review of the current scope.
 
    ```sh
    suki=pov/merkado-ph/episodes/01-the-suki
