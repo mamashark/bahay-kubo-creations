@@ -1,0 +1,22 @@
+---
+name: bkc-post-production
+description: Verify and finish Bahay Kubo Creations renders with local, frame-accurate processing. Use for source registration, cut correction, conformance, approved clip assembly, or silent master verification.
+---
+
+# BKC Post-Production
+
+Codex owns technical inspection, deterministic processing and records. Work reviews shot order, fidelity, pacing and contact in playback. The operator approves reviewed boundaries, substantial retiming and affected creative decisions.
+
+## Inputs and references
+
+Gather the registered original or each approved clip, expected SHA-256 values, approved storyboard and delivery profile, exact crops, attempt and QA records, and a new private destination. Use [Workflow v3 result registration](../../../playbook/WORKFLOW-v3.md#job-receipts-outcomes-and-cost-history), [assembly and finishing](../../../playbook/PLAYBOOK-v2.md#8-assembly-and-finishing) and [Quickstart](../../../QUICKSTART.md#assemble-or-finish). Resolve links in the BKC checkout. Hand local verification to Codex when the checkout or tools are unavailable.
+
+## Procedure
+
+1. Confirm the original file and recorded hash before processing. Follow Workflow v3 and [bkc-higgsfield](../bkc-higgsfield/SKILL.md) for a provider result's job ID, outcome and original registration. For a legacy render, record verified provenance, relative path, hash and any gaps in the private production record. If the original is missing or the hash differs, hold processing and check the archive and records. Preserve the original and choose distinct, unused paths for the corrected silent master, reports and any publication exports.
+2. Probe the actual source with FFprobe for decoded frame count, frame rate and clock, dimensions, duration and stream inventory. For a visually accepted multi-shot candidate, run [conform_reel.py](../../../scripts/conform_reel.py) in inspection mode using the [Workflow v3 conform procedure](../../../playbook/WORKFLOW-v3.md#frame-accurate-post-production). Treat scene detections as candidates. Compare the storyboard and approved images with both sides of each cut and full playback. Use [review_frames.py](../../../scripts/review_frames.py) for samples. Have the operator verify or correct boundaries from frame zero to the exclusive decoded end, and hold if an expected scene is missing or out of order.
+3. Plan the conform before writing. Review per-shot speed, drops or repeats and effects on motion. Require operator review before substantial retiming and any motion-affecting correction. For individual shots, confirm each approved continuous span begins at the intended starting frame and covers its slot. Use `studio.py compile` for scoped Studio clips and [compile_reel.py](../../../scripts/compile_reel.py) for explicitly reviewed ordered inputs where applicable. Use the existing deterministic FFmpeg workflow to retain sharp cuts and remove unwanted audio from the master. Avoid AI interpolation, unnecessary upscaling and paid regeneration by default. Keep the 12-second, eight-shot, 24 fps, 9:16 profile as a default. For another approved timeline or aspect ratio, use explicit manual frame and delivery checks. The standard scripts have fixed grid or format assumptions.
+4. Verify the corrected file independently against the approved profile. Check exact decoded count, duration, frame rate and clock, resolution and streams. Confirm cut positions and scene ordering with [bkc-qa](../bkc-qa/SKILL.md) and review full playback before editorial acceptance. Recheck the original hash. Record input and output hashes, settings, accepted boundaries, retiming, stream checks, report path and review status. Keep the original, corrected silent master and each release export separate.
+5. Apply the case-study lessons. [Davao](../../../playbook/case-studies/DAVAO-CASE-STUDY.md) requires verified source properties and cut review, including the daylight reversal. Timing correction cannot settle continuity or repair a missing scene. [The Suki](../../../playbook/case-studies/MERKADO-THE-SUKI-CASE-STUDY.md#timing-and-review) demonstrates audio removal and exact conformance with editorial review still needed for altered gestures and contact.
+
+Use [bkc-handover](../bkc-handover/SKILL.md) to return the private technical report, asset versions, outstanding review and next owner. Give the verified master to [bkc-publishing](../bkc-publishing/SKILL.md) when its required reviews are recorded. Technical conformance grants no release approval.

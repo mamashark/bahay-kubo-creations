@@ -2,6 +2,8 @@
 
 ## Unreleased · Studio v3 checkpoint
 
+- Added repository-scoped `bkc-post-production` and `bkc-publishing` skills for deterministic local finishing, original preservation, archive verification and separate creative and GitHub release gates. Verified local discovery and explicit instruction loading, and documented the Phase 5 portable plugin proposal.
+
 - Added repository-scoped `bkc-higgsfield` and `bkc-qa` skills for approved render handoffs, verified request binding, scoped spending, receipt reconciliation and still and video QA. Verified local discovery and explicit instruction loading, and exercised binding, approval and QA failure scenarios.
 
 - Added repository-scoped `bkc-storyboard` and `bkc-visual-production` skills for creative planning, reference evidence, visual continuity, individual still approval and native crop preparation. Verified local discovery and explicit instruction loading, and exercised representative city, POV and alternate-format checks.

@@ -35,3 +35,9 @@ Both Merkado audience definitions remain pending explicit operator approval. Wor
 Codex published Phase 2 as `338b59e` and verified live GitHub `main` before implementing the Higgsfield and QA skills. Both skills were discovered and explicitly loaded by Codex against a loopback stub. All 21 Studio tests passed. Targeted checks covered reference binding, hash and approval failures, reservation and reconciliation, delivery duration, audio, missing-cut evidence and review coverage.
 
 Work owns any future connected capability and actual binding check and The Suki's editorial playback review. Codex owns local scopes, reservations, receipts and technical validation. The operator owns the two unresolved Merkado audience definitions, any live pilot approvals and Phase 3 publication. No provider session, media transfer or generation was exercised. Native Work discovery and live Route A qualification remain pending. [Development status](../DEVELOPMENT-STATUS.md#reusable-studio-skills--phase-3)
+
+## 2026-12-10 · Reusable Studio Skills Phase 4
+
+Codex published Phase 3 as `02008ff` and verified live GitHub `main` before implementing the post-production and publishing skills. Both were discovered and explicitly loaded by Codex against a loopback stub. All 21 Studio tests passed. Local cases covered missing originals, incorrect hashes, invalid boundaries, substantial retiming, audio and frame counts, unchanged originals, and separate media and GitHub approval gates.
+
+Work owns The Suki's editorial playback review. The operator owns both unresolved audience definitions, creative release decisions and separate Phase 4 Git publication approval. Codex owns local technical and archive checks. The Phase 5 proposal uses the same eight repository skills and calls for separate Codex and native Work pilots. No package was built or installed. [Development status](../DEVELOPMENT-STATUS.md#reusable-studio-skills--phase-5-proposal)
